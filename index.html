@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacob H. Friedman</title>
-<meta name="description" content="Jacob Friedman is a Harvard junior from New Smyrna Beach, FL, exploring how a changing environment shapes living systems, from chromatin to global health.">
+<meta name="description" content="Jacob Friedman is a Harvard junior from New Smyrna Beach, FL, exploring how a changing environment shapes living systems.">
 <meta name="theme-color" content="#FBF8F2">
 <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="canonical" href="https://jacobhf.com/">
@@ -26,11 +26,8 @@
   "alternateName": ["Jacob Friedman", "Jacob H. Friedman"],
   "url": "https://jacobhf.com/",
   "email": "mailto:jacobfriedman@college.harvard.edu",
-  "description": "Junior at Harvard College from New Smyrna Beach, Florida, working where environment meets human health: chromatin and gene regulation in the Buenrostro Lab at the Broad Institute, fission-yeast genetics at Harvard Medical School, desert-soil microbiology at Zhejiang University, and TB-vaccine readiness with the Stop TB Partnership in Geneva.",
-  "affiliation": [
-    {"@type": "CollegeOrUniversity", "name": "Harvard College", "url": "https://college.harvard.edu/"},
-    {"@type": "ResearchOrganization", "name": "Broad Institute of MIT and Harvard", "url": "https://www.broadinstitute.org/"}
-  ],
+  "description": "Junior at Harvard College from New Smyrna Beach, Florida, working where environment meets human health: fission-yeast genetics at Harvard Medical School, desert-soil microbiology at Zhejiang University, and TB-vaccine readiness with the Stop TB Partnership in Geneva.",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Harvard College", "url": "https://college.harvard.edu/"},
   "homeLocation": [
     {"@type": "Place", "name": "Cambridge, Massachusetts"},
     {"@type": "Place", "name": "New Smyrna Beach, Florida"}
@@ -197,6 +194,8 @@
   .aff-item[data-loc]::after{content:"Photos →";margin-top:auto;padding-top:14px;font-size:12px;font-weight:500;
     letter-spacing:.03em;color:var(--acc);opacity:.75;transition:opacity .25s ease}
   .aff-item.hot::after,.aff-item[data-loc]:hover::after{opacity:1}
+  /* upcoming position: dashed and unfilled so it reads as "not yet" */
+  .aff-item.next{background:transparent;border-style:dashed}
 
   .press{margin-top:2px;list-style:none}
   .press li{position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;
@@ -254,6 +253,8 @@
   .gallery figure{margin:0}
   .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--acc-tint)}
   .gallery figcaption{margin-top:6px;font-size:12px;color:var(--faint)}
+  .gallery .slot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:12px;background:var(--acc-tint);
+    display:grid;place-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
   .sec-body p.gallery-note{margin-top:18px;font-size:14px}
 
   /* ---- pop-up ---- */
@@ -405,11 +406,11 @@
   <section class="sec reveal">
     <div class="label">About</div>
     <div class="sec-body"><!-- ED:about -->
-    <p>Hi! I'm a junior at Harvard concentrating in Human Developmental and Regenerative Biology, with a secondary in Environmental Science and Public Policy and a language citation in Chinese. I've also taken a lot of neuroscience and linguistics.</p>
-    <p>Growing up on Florida's estuaries, I saw early how much we shape our environment, and how much it shapes us back. I've followed that thread through very different systems since: chromatin in fission yeast at Harvard Medical School, pioneer microbes in Inner Mongolia's Tengger Desert, and TB-vaccine readiness across 86 countries with the Stop TB Partnership. Now I'm continuing it in the Buenrostro Lab at the Broad Institute.</p>
-    <p>Outside the lab, I help oversee PBHA's advocacy, health, and housing programs, after co-directing its Environmental Action Committee and growing it to about 80 volunteers. The rest of the time I'm designing sound for student theater, taking photos, cooking something too ambitious for a dorm kitchen, or walking along the Charles.</p>
+    <p>Hi! I'm a junior at Harvard from New Smyrna Beach, FL studying Human Developmental and Regenerative Biology, with coursework in enviro sci, neurobio, linguistics, and 中文.</p>
+    <p>Between a childhood on Florida's estuaries and working on research projects in Boston, China, and Switzerland, I've learned how profoundly we shape our environment, and how it shapes us in return.</p>
+    <p>Outside the lab, you can find me sidequesting with friends, trying new eats, taking long walks along the Charles, learning languages, and volunteering with PBHA.</p>
     <!-- /ED:about -->
-    <p class="faves">A few favorite words I've picked up along the way: <span class="word" tabindex="0">记忆犹新<span class="word-tip">a memory still fresh</span></span>, <span class="word" tabindex="0">flâner<span class="word-tip">to wander with no destination</span></span>, and <span class="word" tabindex="0">arrebol<span class="word-tip">the red glow of clouds at sunset</span></span>.</p></div>
+    <p class="faves">A few favorites I've collected along the way: <span class="word" tabindex="0">记忆犹新<span class="word-tip">a memory still fresh</span></span>, <span class="word" tabindex="0">flâner<span class="word-tip">to wander with no destination</span></span>, and <span class="word" tabindex="0">arrebol<span class="word-tip">the red glow of clouds at sunset</span></span>.</p></div>
   </section>
 
   <section class="sec sec-full">
@@ -486,14 +487,9 @@
     <div class="label">Research</div>
     <div class="aff-list"><!-- ED:aff -->
       <div class="aff-item" data-loc="2">
-        <div class="org">Broad Institute</div>
-        <div class="dept"><a href="https://www.buenrostrolab.com/" target="_blank" rel="noopener">Buenrostro Lab</a> · <span class="yr">2026–present</span></div>
-        <div class="what">Chromatin and gene regulation</div>
-      </div>
-      <div class="aff-item" data-loc="2">
         <div class="org">Harvard Medical School</div>
         <div class="dept"><a href="https://moazed.hms.harvard.edu/" target="_blank" rel="noopener">Moazed Lab</a>, Cell Biology · <span class="yr">2025–26</span></div>
-        <div class="what">How small RNAs keep parts of the yeast genome silent</div>
+        <div class="what">Trained in yeast genetics; analyzed replisome proteins and generated a knockout strain</div>
       </div>
       <div class="aff-item" data-loc="5">
         <div class="org">Stop TB Partnership</div>
@@ -505,6 +501,10 @@
         <div class="dept"><a href="http://lsi.zju.edu.cn/jianglab_exposome/list.htm" target="_blank" rel="noopener">Jiang Lab</a>, Life Sciences Institute · <span class="yr">2025</span></div>
         <div class="what">How pioneer microbes start turning Tengger Desert sand into soil</div>
       </div>
+      <div class="aff-item next">
+        <div class="org">Broad Institute</div>
+        <div class="dept"><a href="https://www.buenrostrolab.com/" target="_blank" rel="noopener">Buenrostro Lab</a> · <span class="yr">Starting January 2027</span></div>
+      </div>
     <!-- /ED:aff --></div>
 
   </section>
@@ -512,15 +512,18 @@
   <section class="sec reveal">
     <div class="label">Photography</div>
     <div class="sec-body">
-      <!-- Stand-ins from photos/ that the map pop-ups already use. Swap in your best shots
-           (the Niushoushan photo would make a good first tile) and fix captions as needed. -->
+      <!-- Placeholder slots for your photography. To fill one, replace
+             <div class="slot">Photo</div>
+           with
+             <img src="photos/your-file.jpg" alt="What the photo shows" loading="lazy" decoding="async"><figcaption>Place</figcaption>
+           Add or remove <figure> lines to change how many there are. -->
       <div class="gallery">
-        <figure><img src="photos/nsb-boardwalk.jpg" alt="Boardwalk at sunset in New Smyrna Beach" loading="lazy" decoding="async"><figcaption>New Smyrna Beach</figcaption></figure>
-        <figure><img src="photos/alxa-steppe.jpg" alt="Shrubs reclaiming the dunes in the Tengger Desert" loading="lazy" decoding="async"><figcaption>Tengger Desert</figcaption></figure>
-        <figure><img src="photos/hangzhou-westlake.jpg" alt="Evening at a West Lake pavilion in Hangzhou" loading="lazy" decoding="async"><figcaption>West Lake, Hangzhou</figcaption></figure>
-        <figure><img src="photos/hangzhou-tianmen.jpg" alt="Below the arch of Tianmen Mountain" loading="lazy" decoding="async"><figcaption>Tianmen Mountain</figcaption></figure>
-        <figure><img src="photos/geneva-alps.jpg" alt="An afternoon in the Alps" loading="lazy" decoding="async"><figcaption>The Alps</figcaption></figure>
-        <figure><img src="photos/geneva-sunset.jpg" alt="Sunset over the water in Switzerland" loading="lazy" decoding="async"><figcaption>Switzerland</figcaption></figure>
+        <figure><div class="slot">Photo</div></figure>
+        <figure><div class="slot">Photo</div></figure>
+        <figure><div class="slot">Photo</div></figure>
+        <figure><div class="slot">Photo</div></figure>
+        <figure><div class="slot">Photo</div></figure>
+        <figure><div class="slot">Photo</div></figure>
       </div>
       <p class="gallery-note">My photo “Reflection of Life at Niushoushan” won Best of Category in Architecture at the 2025 Fairbank Center Photography Contest, and my photos have run in <a href="https://news.harvard.edu/gazette/story/2026/02/funding-innovative-approaches-to-belonging/" target="_blank" rel="noopener">The Harvard Gazette</a>.</p>
     </div>
@@ -539,6 +542,8 @@
         <span class="psub">Scouting magazine · 2023 · featured</span></li>
       <li><a href="https://sustainable.harvard.edu/person/jacob-friedman/" target="_blank" rel="noopener">Council of Student Sustainability Leaders</a>
         <span class="psub">Harvard Office for Sustainability · profile</span></li>
+      <li><a href="https://dso.college.harvard.edu/people/jacob-friedman" target="_blank" rel="noopener">Harvard College Dean of Students Office</a>
+        <span class="psub">People profile</span></li>
       <li><a href="https://www.youtube.com/watch?v=LwwhrLh5R8k" target="_blank" rel="noopener">Scicomm video — York et al., 2024</a>
         <span class="psub">YouTube · science explainer</span></li>
     <!-- /ED:press --></ul>
@@ -611,11 +616,10 @@
   "place": "Cambridge, Massachusetts",
   "lines": [
    "Harvard College · Class of 2028",
-   "Broad Institute · Buenrostro Lab, 2026–present",
    "Harvard Medical School · Moazed Lab, 2025–26"
   ],
   "img": "linear-gradient(165deg,#5E2A28,#A4443C 55%,#D98E6A)",
-  "para": "Home base since 2024. I spent 2025–26 in the Moazed Lab at Harvard Medical School, studying how small RNAs help keep parts of the yeast genome silent (RNAi-dependent heterochromatin), and I've since joined the <a href=\"https://www.buenrostrolab.com/\" target=\"_blank\" rel=\"noopener\">Buenrostro Lab</a> at the Broad Institute.",
+  "para": "Home base since 2024. I study Human Developmental &amp; Regenerative Biology at Harvard College, and spent 2025–26 in the Moazed Lab at Harvard Medical School, where I trained in yeast genetics, analyzed replisome proteins, and generated a knockout strain.",
   "photos": [
    {
     "src": "photos/cambridge-lab.jpg",
