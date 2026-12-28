@@ -43,7 +43,7 @@
 <style>
   :root{
     --bg:#FBF8F2; --panel:#FFFFFF; --line:rgba(22,32,29,.12); --line2:rgba(22,32,29,.07);
-    --ink:#16201D; --dim:#5E6E68; --faint:#93A09A;
+    --ink:#16201D; --dim:#5E6E68; --faint:#66756E;
     --acc:#0E7C6B; --sand:#C9833F;
     --acc-soft:rgba(14,124,107,.3); --acc-tint:rgba(14,124,107,.10);
     --acc-sel:rgba(14,124,107,.18); --acc-ring:rgba(14,124,107,.45);
@@ -54,7 +54,7 @@
   }
   html[data-theme="dark"]{
     --bg:#121A17; --panel:#1A2420; --line:rgba(232,240,235,.17); --line2:rgba(232,240,235,.09);
-    --ink:#E8EFEA; --dim:#A3B2AB; --faint:#75847D;
+    --ink:#E8EFEA; --dim:#A3B2AB; --faint:#8FA29A;
     --acc:#43BFA2; --sand:#DA9A58;
     --acc-soft:rgba(67,191,162,.38); --acc-tint:rgba(67,191,162,.13);
     --acc-sel:rgba(67,191,162,.30); --acc-ring:rgba(67,191,162,.55);
@@ -107,6 +107,7 @@
   @keyframes rise{from{transform:translateY(115%)}}
   /* "H." blooms into "Harry" on hover */
   .mid{cursor:default}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .mid-dot,.mid-rest{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:pre}
   .mid-dot{max-width:.45em;color:var(--acc);transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .25s ease;
     animation:pop .55s cubic-bezier(.3,1.8,.4,1) 1.25s backwards}
@@ -161,6 +162,7 @@
   .sec-full{display:block}
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
   .sec-body p{font-size:15.5px;color:var(--dim);line-height:1.75;max-width:640px;text-wrap:pretty}
+  .sec-body p+p{margin-top:13px}
 
   /* ---- affiliations ---- */
   .label{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
@@ -333,7 +335,7 @@
   <div class="hero">
     <div>
       <div class="rule" aria-hidden="true"></div>
-      <h1 aria-label="Jacob Harry Friedman."><span class="line l1" aria-hidden="true"><span>Jacob <span class="mid" tabindex="0" title="Harry">H<span class="mid-dot">.</span><span class="mid-rest">arry</span></span></span></span><span class="line l2" aria-hidden="true"><span>Friedman</span></span></h1>
+      <h1><span class="line l1"><span>Jacob <span class="mid" tabindex="0" title="Harry"><span class="sr">Harry</span><span aria-hidden="true">H<span class="mid-dot">.</span><span class="mid-rest">arry</span></span></span></span></span><span class="line l2"><span>Friedman</span></span></h1>
       <p class="tagline fade f2"><!-- ED:tagline -->Exploring how a changing environment shapes living systems.<!-- /ED:tagline --></p>
       <div class="meta fade f3"><!-- ED:meta --><span class="since" tabindex="0">Cambridge, MA<span class="since-rest"> · since 2024</span></span> &amp; <span class="since" tabindex="0">New Smyrna Beach, FL<span class="since-rest"> · since 2006</span></span><!-- /ED:meta --></div>
       <p class="contact fade f3"><!-- ED:contact -->
@@ -366,7 +368,7 @@
     </div>
     <div class="map reveal d1">
       <div class="mapwrap" id="mapwrap">
-        <svg viewBox="0 0 1000 403" role="img" aria-label="World map of places lived and worked: New Smyrna Beach, Cambridge, Geneva, Hangzhou">
+        <svg viewBox="0 0 1000 403" role="img" aria-label="World map of places lived and worked: New Smyrna Beach, Taipei, Cambridge, Hangzhou, Alxa League, and Geneva">
           <!-- graticule -->
           <g>
             <line class="grat" x1="83"  y1="0" x2="83"  y2="403"/>
@@ -473,7 +475,7 @@
 <footer class="reveal"><div><svg class="fwave" viewBox="0 0 28 14" aria-hidden="true"><path d="M2 5 Q7 1 12 5 T22 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 10 Q9 6 14 10 T24 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>© 2026 Jacob H. Friedman</div>
 <div class="colo">Set in Space Grotesk &amp; Caveat</div></footer>
 
-<div class="modal" id="modal" aria-hidden="true">
+<div class="modal" id="modal" inert>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mtitle">
     <button class="modal-x" id="mclose" aria-label="Close">✕</button>
     <div class="modal-img" id="mimg"></div>
@@ -599,6 +601,7 @@
     const dx = lastOrigin.x - (r.left + r.width/2), dy = lastOrigin.y - (r.top + r.height/2);
     return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(.08) rotate(-4deg)';
   }
+  let lastFocus = null;
   function openModal(i, from){
     hide(); fillModal(i);
     mcard.classList.remove('swap-l','swap-r');
@@ -611,7 +614,9 @@
       mcard.style.transform = originTransform();
       mcard.style.opacity = '0';
     }
-    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    modal.classList.add('open'); modal.inert = false;
+    if (!lastFocus) lastFocus = document.activeElement;
+    document.getElementById('mclose').focus({preventScroll:true});
     if (lastOrigin) {
       void mcard.offsetWidth;
       mcard.style.transition = ''; mcard.style.transform = ''; mcard.style.opacity = '';
@@ -625,7 +630,8 @@
       setTimeout(() => { mcard.style.transition = ''; mcard.style.transform = ''; mcard.style.opacity = ''; }, 280);
     }
     lastOrigin = null;
-    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    modal.classList.remove('open'); modal.inert = true;
+    if (lastFocus) { if (lastFocus.isConnected) lastFocus.focus({preventScroll:true}); lastFocus = null; }
   }
   function step(d){
     mcard.classList.remove('swap-l','swap-r'); void mcard.offsetWidth;
@@ -659,7 +665,7 @@
     const i = +c.dataset.loc;
     c.addEventListener('mouseenter', () => { show(i); dot(i).classList.add('hot'); });
     c.addEventListener('mouseleave', () => { hide(); dot(i).classList.remove('hot'); });
-    c.addEventListener('click', e => { e.stopPropagation(); openModal(i, c); });
+    c.addEventListener('click', e => { if (e.target.closest('a')) return; e.stopPropagation(); openModal(i, c); });
   });
   document.addEventListener('click', hide);
 
