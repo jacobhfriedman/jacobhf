@@ -6,7 +6,7 @@
 <title>Jacob H. Friedman</title>
 <meta name="description" content="Jacob Friedman is a Harvard junior from New Smyrna Beach, FL, exploring how a changing environment shapes living systems.">
 <meta name="theme-color" content="#FBF8F2">
-<script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){var t='light';try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}try{t=localStorage.getItem('theme')||t}catch(e){}try{document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#121A17');}}catch(e){}})();</script>
 <link rel="canonical" href="https://jacobhf.com/">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="Jacob H. Friedman">
@@ -165,6 +165,7 @@
     box-shadow:0 10px 26px rgba(22,32,29,.12);opacity:0;pointer-events:none;
     transition:opacity .22s ease,transform .22s ease;z-index:6}
   .word:hover .word-tip,.word:focus .word-tip{opacity:1;transform:translate(-50%,0)}
+  html.tipesc .word .word-tip{opacity:0!important}
   .word:focus{outline:none}
   .word:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
   /* ---- editorial section grid ---- */
@@ -177,7 +178,7 @@
   .sec-body p+p{margin-top:13px}
 
   /* ---- affiliations ---- */
-  .label{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
+  .label{margin:0;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
   /* research: one block per position, stacked as a list */
   .aff-list{margin-top:2px;display:flex;flex-direction:column;gap:12px}
   .aff-item{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:18px 22px}
@@ -198,7 +199,7 @@
   .press a{font-size:15px;font-weight:500;color:var(--ink);line-height:1.45;background:none;padding-bottom:0}
   .press a:hover{color:var(--acc)}
   .press .psub{font-size:12px;color:var(--faint);white-space:nowrap}
-  .press li::after{content:"↗";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  .press li::after{content:"↗";content:"↗" / "";position:absolute;right:6px;top:50%;transform:translateY(-50%);
     font-size:13px;color:var(--faint);transition:transform .25s ease,color .25s ease}
   .press li:hover::after{color:var(--acc);transform:translateY(-50%) translate(2px,-2px)}
 
@@ -216,7 +217,7 @@
   .loc .pt{fill:var(--acc);transition:r .25s ease}
   .loc .halo{fill:var(--acc);opacity:.18;animation:pulse 3s ease-out infinite}
   .loc.home .pt,.loc.home .halo{fill:var(--sand)}
-  .loc:hover .pt,.loc:focus .pt,.loc.hot .pt{r:8.5}
+  .loc:hover .pt,.loc:focus .pt{r:8.5}
   @keyframes pulse{0%{r:6}70%{r:18;opacity:0}100%{r:18;opacity:0}}
   .tip{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:10px 14px;box-shadow:0 12px 30px rgba(22,32,29,.14);font-size:13px;line-height:1.5;
@@ -271,17 +272,53 @@
   .modal-img{aspect-ratio:16/9;background-size:cover;background-position:center}
   .modal.open .modal-img{animation:kb 5s ease-out both}
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-  .mcollage{display:grid;gap:3px;grid-template-columns:1.6fr 1fr;height:300px}
+  /* ---- the journal desk: each place's prints dealt onto a dot-grid page ---- */
+  .mcollage{position:relative;isolation:isolate;height:300px;overflow:hidden;container-type:size;
+    background:radial-gradient(circle,var(--line2) 1px,transparent 1.4px) 0 0/17px 17px,
+               linear-gradient(180deg,var(--acc-tint),transparent 75%);
+    border-bottom:1px solid var(--line2)}
   .mcollage:empty{display:none}
-  .mcollage[data-n="1"]{grid-template-columns:1fr}
-  .mcollage[data-n="3"]{grid-template-rows:1fr 1fr}
-  .mcollage[data-n="4"]{grid-template-rows:1fr 1fr 1fr}
-  .mtile{position:relative;border:0;padding:0;margin:0;overflow:hidden;background:var(--acc-tint);cursor:pointer;display:block}
-  .mtile.feat{grid-column:1;grid-row:1/-1;cursor:default}
-  .mtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-  .mtile:not(.feat):hover img{transform:scale(1.06)}
-  .mtile:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;z-index:2}
-  .modal.open .mtile.feat img{animation:kb 5s ease-out both}
+  .mword{position:absolute;z-index:0;left:16px;bottom:6px;line-height:1;white-space:nowrap;
+    font-family:'Caveat','Bradley Hand',cursive;font-weight:600;font-size:clamp(30px,9cqw,44px);
+    color:var(--faint);opacity:.5;pointer-events:none;user-select:none}
+  .mtile{position:absolute;z-index:1;border:0;padding:0;margin:0;background:none;font:inherit;cursor:pointer;
+    left:var(--hl);top:var(--ht);width:var(--hw);aspect-ratio:var(--ar,1.333);
+    animation:mdeal .55s cubic-bezier(.2,.9,.3,1.1) backwards;
+    transition:left .45s cubic-bezier(.3,1,.4,1),top .45s cubic-bezier(.3,1,.4,1),
+               width .45s cubic-bezier(.3,1,.4,1),transform .45s cubic-bezier(.3,1,.4,1),
+               opacity .3s ease,filter .3s ease}
+  @keyframes mdeal{from{opacity:0;transform:translateY(16px) scale(.94)}}
+  .mcollage[data-n="1"] .mtile{cursor:default}
+  .mtile:hover,.mtile:focus-visible,.mtile.mon{z-index:6}
+  .mtile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+  .mtile.mon{left:50%;top:50%;width:min(86cqw,calc((100cqh - 26px)*var(--ar,1.333)));transform:translate(-50%,-50%)}
+  .mcollage.has-on .mtile:not(.mon){opacity:.55;filter:saturate(.75)}
+  .mprint{position:absolute;inset:0;background:var(--panel);border:1px solid var(--line2);border-radius:3px;
+    padding:4% 4% 7.5%;box-shadow:0 8px 22px rgba(22,32,29,.2);transform:rotate(var(--r,0deg));
+    transition:transform .4s cubic-bezier(.3,1.2,.4,1),box-shadow .4s ease}
+  .mtile.mon .mprint{transform:rotate(0deg);box-shadow:0 22px 50px rgba(22,32,29,.35)}
+  @media (hover:hover) and (pointer:fine){
+    button.mtile:not(.mon):hover .mprint{transform:rotate(var(--r,0deg)) translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(22,32,29,.3)}
+  }
+  button.mtile:not(.mon):focus-visible .mprint{transform:rotate(var(--r,0deg)) translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(22,32,29,.3)}
+  .mtape{position:absolute;z-index:2;top:-7px;left:50%;width:46px;height:15px;border-radius:2px;
+    transform:translateX(-50%) rotate(-4deg);background:var(--acc-tint);border:1px solid var(--line2);
+    transition:opacity .2s ease}
+  .mtile:nth-child(odd) .mtape{transform:translateX(-50%) rotate(3deg)}
+  .mtile.mon .mtape{opacity:0}
+  .mwin{width:100%;height:100%;overflow:hidden;border-radius:2px;background:var(--acc-tint)}
+  .mwin img{width:100%;height:100%;object-fit:cover;display:block}
+  .modal.open .mwin img{animation:mbreathe 9s ease-in-out infinite alternate}
+  .modal.open .mtile:nth-child(even) .mwin img{animation-duration:12.5s}
+  .modal.open .mtile.mon .mwin img{animation-play-state:paused}
+  @keyframes mbreathe{from{transform:scale(1)}to{transform:scale(1.045) translate(.8%,-.8%)}}
+  .mcap{position:absolute;z-index:7;left:50%;bottom:10px;transform:translateX(-50%);max-width:86%;
+    padding:3px 14px 5px;border-radius:999px;background:var(--veil);border:1px solid var(--line2);
+    font-family:'Caveat','Bradley Hand',cursive;font-weight:600;font-size:17px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;
+    transition:opacity .3s ease .2s}
+  .mcap:empty{display:none}
+  .mcollage.has-on .mcap{opacity:1}
   @media (max-width:560px){.mcollage{height:250px}}
   .modal-x{position:absolute;z-index:3;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;
     background:var(--veil);color:var(--ink);font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit}
@@ -419,6 +456,27 @@
     .coords{display:none}
     footer{padding:20px 22px 30px}
   }
+  @media print{
+    html[data-theme="dark"]{
+      --bg:#FBF8F2; --panel:#FFFFFF; --line:rgba(22,32,29,.12); --line2:rgba(22,32,29,.07);
+      --ink:#16201D; --dim:#5E6E68; --faint:#66756E;
+      --acc:#0E7C6B; --sand:#C9833F;
+      --acc-soft:rgba(14,124,107,.3); --acc-tint:rgba(14,124,107,.10);
+      --acc-sel:rgba(14,124,107,.18); --acc-ring:rgba(14,124,107,.45);
+      --glow1:rgba(14,124,107,.14); --glow2:rgba(201,131,63,.11);
+      --veil:rgba(251,248,242,.92);
+      --wash1:rgba(14,124,107,.12); --wash2:rgba(201,131,63,.12);
+      color-scheme:light;
+    }
+    html.js .reveal{opacity:1!important;transform:none!important}
+    html.js .loc .pt,html.js .loc .halo{transform:none!important}
+    html.js .arc{opacity:.55!important}
+    .story.on .loc.future .pt{opacity:1!important}
+    #route{mask:none!important}
+    .mode,.grain,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.modal{display:none!important}
+    .story{height:auto!important}
+    .story.on .story-stage{position:static}
+  }
 </style>
 </head>
 <body>
@@ -446,26 +504,26 @@
     </div>
     <figure class="portrait fade f2">
       <div class="ph"><!-- ED:photo -->
-        <img src="photos/portrait.jpg" width="480" height="480" alt="Jacob H. Friedman">
+        <img src="photos/portrait.jpg" width="480" height="480" fetchpriority="high" alt="Jacob H. Friedman">
       <!-- /ED:photo --></div>
       <figcaption class="pcap"><!-- ED:pcap --><!-- /ED:pcap --></figcaption>
     </figure>
   </div>
 
   <section class="sec reveal" id="about">
-    <div class="label">About</div>
+    <h2 class="label">About</h2>
     <div class="sec-body"><!-- ED:about -->
-    <p>Hi! I'm a junior at Harvard from New Smyrna Beach, FL studying Human Developmental and Regenerative Biology, with coursework in enviro sci, neurobio, linguistics, and Chinese (中文).</p>
+    <p>Hi! I'm a junior at Harvard from New Smyrna Beach, FL, studying Human Developmental and Regenerative Biology, with coursework in enviro sci, neurobio, linguistics, and Chinese (<span lang="zh-Hans">中文</span>).</p>
     <p>Between living near Florida's estuaries my whole life and working on research projects at Harvard, in China, and in Switzerland, I've learned how profoundly we shape our environment, and how it shapes us in return.</p>
     <p>Outside the lab, you can find me sidequesting with friends, attempting to cook/bake, trying <a href="https://beliapp.co/app/jacobhf" target="_blank" rel="noopener">new eats</a>, taking long walks along the Charles River, volunteering with <a href="https://www.pbha.org/mission-and-impact" target="_blank" rel="noopener">PBHA</a>, and learning languages.</p>
     <!-- /ED:about -->
-    <p class="faves">A few favorites I've collected along the way: <span class="word" tabindex="0">记忆犹新<span class="word-tip">a memory still fresh</span></span>, <span class="word" tabindex="0">flâner<span class="word-tip">to wander with no destination</span></span>, and <span class="word" tabindex="0">arrebol<span class="word-tip">the red glow of clouds at sunset</span></span>.</p></div>
+    <p class="faves">A few favorites I've collected along the way: <span class="word" tabindex="0" lang="zh-Hans">记忆犹新<span class="word-tip" lang="en">a memory still fresh</span></span>, <span class="word" tabindex="0" lang="fr">flâner<span class="word-tip" lang="en">to wander with no destination</span></span>, and <span class="word" tabindex="0" lang="es">arrebol<span class="word-tip" lang="en">the red glow of clouds at sunset</span></span>.</p></div>
   </section>
 
   <section class="sec sec-full" id="places">
     <div class="sec-head">
-      <div class="label reveal">Places</div>
-      <div class="map-hint reveal d1"><span id="maphint">hover or tap a point</span> <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5 C20 7 27 14 29 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 25 L29 30 L31 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 class="label reveal">Places</h2>
+      <div class="map-hint reveal d1"><span id="maphint">hover or click a point</span> <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5 C20 7 27 14 29 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 25 L29 30 L31 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
     <div class="story" id="story">
     <div class="story-stage" id="stage">
@@ -503,22 +561,22 @@
 
           <!-- locations -->
           <!-- ED:dots -->
-          <g class="loc home" data-i="0" tabindex="0" aria-label="New Smyrna Beach, Florida — hometown">
+          <g class="loc home" data-i="0" tabindex="0" role="button" aria-label="New Smyrna Beach, Florida — hometown">
             <circle class="halo" cx="275" cy="156" r="6"/><circle class="pt" cx="275" cy="156" r="5.5"/><circle class="hit" cx="275" cy="156" r="22"/>
           </g>
-          <g class="loc" data-i="1" tabindex="0" style="--d:.8s" aria-label="Taipei, Taiwan — NSLI-Y 2024">
+          <g class="loc" data-i="1" tabindex="0" role="button" style="--d:.8s" aria-label="Taipei, Taiwan — NSLI-Y 2024">
             <circle class="halo" cx="838" cy="167" r="6"/><circle class="pt" cx="838" cy="167" r="5.5"/><circle class="hit" cx="838" cy="167" r="8"/>
           </g>
-          <g class="loc" data-i="2" tabindex="0" style="--d:.12s" aria-label="Cambridge, Massachusetts — Harvard">
-            <circle class="halo" cx="302" cy="118" r="6"/><circle class="pt" cx="302" cy="118" r="5.5"/><circle class="hit" cx="302" cy="118" r="10"/>
+          <g class="loc" data-i="2" tabindex="0" role="button" style="--d:.12s" aria-label="Cambridge, Massachusetts — Harvard">
+            <circle class="halo" cx="302" cy="118" r="6"/><circle class="pt" cx="302" cy="118" r="5.5"/><circle class="hit" cx="302" cy="118" r="20"/>
           </g>
-          <g class="loc" data-i="3" tabindex="0" style="--d:.65s" aria-label="Hangzhou, China — Zhejiang University">
+          <g class="loc" data-i="3" tabindex="0" role="button" style="--d:.65s" aria-label="Hangzhou, China — Zhejiang University">
             <circle class="halo" cx="834" cy="152" r="6"/><circle class="pt" cx="834" cy="152" r="5.5"/><circle class="hit" cx="834" cy="152" r="8"/>
           </g>
-          <g class="loc" data-i="4" tabindex="0" style="--d:.52s" aria-label="Alxa League, Inner Mongolia — Tengger Desert fieldwork 2025">
-            <circle class="halo" cx="794" cy="128" r="6"/><circle class="pt" cx="794" cy="128" r="5.5"/><circle class="hit" cx="794" cy="128" r="16"/>
+          <g class="loc" data-i="4" tabindex="0" role="button" style="--d:.52s" aria-label="Alxa League, Inner Mongolia — Tengger Desert fieldwork 2025">
+            <circle class="halo" cx="794" cy="128" r="6"/><circle class="pt" cx="794" cy="128" r="5.5"/><circle class="hit" cx="794" cy="128" r="20"/>
           </g>
-          <g class="loc" data-i="5" tabindex="0" style="--d:.4s" aria-label="Geneva, Switzerland — Stop TB Partnership">
+          <g class="loc" data-i="5" tabindex="0" role="button" style="--d:.4s" aria-label="Geneva, Switzerland — Stop TB Partnership">
             <circle class="halo" cx="517" cy="108" r="6"/><circle class="pt" cx="517" cy="108" r="5.5"/><circle class="hit" cx="517" cy="108" r="22"/>
           </g>
           <!-- /ED:dots -->
@@ -537,7 +595,7 @@
   </section>
 
   <section class="sec reveal" id="research">
-    <div class="label">Research</div>
+    <h2 class="label">Research</h2>
     <div class="aff-list"><!-- ED:aff -->
       <div class="aff-item">
         <div class="aff-top"><div class="org">Harvard Medical School</div><div class="yr">2025–26</div></div>
@@ -553,7 +611,7 @@
       <div class="aff-item">
         <div class="aff-top"><div class="org">Zhejiang University</div><div class="yr">2025</div></div>
         <div class="dept"><a href="http://lsi.zju.edu.cn/jianglab_exposome/list.htm" target="_blank" rel="noopener">Jiang Lab</a>, Life Sciences Institute</div>
-        <div class="what">How pioneer microbes start turning Tengger Desert sand into soil</div>
+        <div class="what">Studied how pioneer microbes start turning Tengger Desert sand into soil</div>
         <div class="fund">Supported by the Harvard China Fund</div>
       </div>
       <div class="aff-item next">
@@ -565,7 +623,7 @@
   </section>
 
   <section class="sec reveal" id="photography">
-    <div class="label">Photography</div>
+    <h2 class="label">Photography</h2>
     <div class="sec-body">
       <!-- Placeholder slots for your photography. To fill one, replace
              <div class="slot">Photo</div>
@@ -573,20 +631,20 @@
              <img src="photos/your-file.jpg" alt="What the photo shows" loading="lazy" decoding="async"><figcaption>Place</figcaption>
            Add or remove <figure> lines to change how many there are. -->
       <div class="gallery">
-        <figure><div class="slot">Photo</div></figure>
-        <figure><div class="slot">Photo</div></figure>
-        <figure><div class="slot">Photo</div></figure>
-        <figure><div class="slot">Photo</div></figure>
-        <figure><div class="slot">Photo</div></figure>
-        <figure><div class="slot">Photo</div></figure>
+        <figure><img src="photos/alxa-steppe.jpg" srcset="photos/alxa-steppe-800.jpg 800w, photos/alxa-steppe.jpg 1400w" sizes="(max-width:720px) 46vw, 290px" alt="Shrubs reclaiming the dunes" loading="lazy" decoding="async"><figcaption>Tengger Desert, Inner Mongolia</figcaption></figure>
+        <figure><img src="photos/hangzhou-westlake.jpg" srcset="photos/hangzhou-westlake-800.jpg 800w, photos/hangzhou-westlake.jpg 1400w" sizes="(max-width:720px) 46vw, 290px" alt="Evening at a West Lake pavilion" loading="lazy" decoding="async"><figcaption>West Lake, Hangzhou</figcaption></figure>
+        <figure><img src="photos/geneva-sunset.jpg" srcset="photos/geneva-sunset-800.jpg 800w, photos/geneva-sunset.jpg 1400w" sizes="(max-width:720px) 46vw, 290px" alt="Sunset over the water" loading="lazy" decoding="async"><figcaption>Sunset, summer 2026</figcaption></figure>
+        <figure><img src="photos/geneva-alps.jpg" srcset="photos/geneva-alps-800.jpg 800w, photos/geneva-alps.jpg 900w" sizes="(max-width:720px) 46vw, 290px" alt="An afternoon in the Alps" loading="lazy" decoding="async"><figcaption>The Alps</figcaption></figure>
+        <figure><img src="photos/taipei-view.jpg" srcset="photos/taipei-view-800.jpg 800w, photos/taipei-view.jpg 900w" sizes="(max-width:720px) 46vw, 290px" alt="Above the Taipei skyline" loading="lazy" decoding="async"><figcaption>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="photos/nsb-boardwalk.jpg" srcset="photos/nsb-boardwalk-800.jpg 800w, photos/nsb-boardwalk.jpg 1280w" sizes="(max-width:720px) 46vw, 290px" alt="Boardwalk at sunset" loading="lazy" decoding="async"><figcaption>Smyrna Dunes Park, Florida</figcaption></figure>
       </div>
-      <p class="gallery-note">Even though photos don't do justice to the emotions of a moment, I love capturing it on camera when I can. I take photos for fun and to reminisce.</p>
+      <p class="gallery-note">A photo never quite does justice to the feeling of a moment, but I love trying to catch it anyway, for fun and to reminisce.</p>
       <p class="gallery-note">My photo “Reflection of Life at Niushoushan” won Best of Category in Architecture at the 2025 Fairbank Center Photography Contest, and my photos have run in <a href="https://news.harvard.edu/gazette/story/2026/02/funding-innovative-approaches-to-belonging/" target="_blank" rel="noopener">The Harvard Gazette</a>.</p>
     </div>
   </section>
 
   <section class="sec reveal" id="elsewhere">
-    <div class="label">Elsewhere</div>
+    <h2 class="label">Elsewhere</h2>
     <ul class="press"><!-- ED:press -->
       <li><a href="https://globalhealth.harvard.edu/engage-with-us/student-engagement/student-funding-internship/cohort-2026/" target="_blank" rel="noopener">Summer Research &amp; Internship Cohort 2026</a>
         <span class="psub">Harvard Global Health Institute · 2026 · profile</span></li>
@@ -600,8 +658,10 @@
         <span class="psub">Harvard Office for Sustainability · profile</span></li>
       <li><a href="https://dso.college.harvard.edu/people/jacob-friedman" target="_blank" rel="noopener">Harvard College Dean of Students Office</a>
         <span class="psub">People profile</span></li>
-      <li><a href="https://www.youtube.com/watch?v=LwwhrLh5R8k" target="_blank" rel="noopener">Scicomm video — York et al., 2024</a>
+      <li><a href="https://www.youtube.com/watch?v=LwwhrLh5R8k" target="_blank" rel="noopener">Scicomm video - York et al., 2024</a>
         <span class="psub">YouTube · science explainer</span></li>
+      <li><a href="https://www.youtube.com/watch?v=ZIN_NmCOVWk" target="_blank" rel="noopener">2021 Eagle Scout Project of the Year</a>
+        <span class="psub">YouTube · 2021 · award video</span></li>
     <!-- /ED:press --></ul>
   </section>
 </main>
@@ -615,7 +675,7 @@
     <div class="modal-img" id="mimg"></div>
     <div class="mcollage" id="mcollage"></div>
     <div class="modal-body">
-      <div class="place" id="mtitle"></div>
+      <div class="place" id="mtitle" aria-live="polite"></div>
       <div class="sub" id="msub"></div>
       <p id="mpara"></p>
       <div class="mnav">
@@ -662,6 +722,7 @@
    },
    {
     "src": "photos/taipei-view.jpg",
+    "ar": 0.75,
     "alt": "Classmates above the Taipei skyline"
    }
   ]
@@ -675,7 +736,7 @@
    "Harvard Medical School · Moazed Lab, 2025–26"
   ],
   "img": "linear-gradient(165deg,#5E2A28,#A4443C 55%,#D98E6A)",
-  "para": "Home base since 2024. I study Human Developmental &amp; Regenerative Biology at Harvard College, and spent 2025–26 in the Moazed Lab at Harvard Medical School, where I trained in yeast genetics, analyzed replisome proteins, and generated a knockout strain.",
+  "para": "Home base since 2024. I study Human Developmental and Regenerative Biology at Harvard College, and spent 2025–26 in the Moazed Lab at Harvard Medical School, where I trained in yeast genetics, analyzed replisome proteins, and generated a knockout strain.",
   "photos": [
    {
     "src": "photos/cambridge-lab.jpg",
@@ -736,6 +797,7 @@
   "photos": [
    {
     "src": "photos/alxa-dune.jpg",
+    "ar": 0.75,
     "alt": "On a dune in the Tengger Desert",
     "pos": "center 30%"
    },
@@ -745,10 +807,12 @@
    },
    {
     "src": "photos/alxa-soil.jpg",
+    "ar": 0.75,
     "alt": "Measuring the desert soil surface"
    },
    {
     "src": "photos/alxa-hike.jpg",
+    "ar": 0.75,
     "alt": "Fieldwork hike in Alxa League"
    }
   ]
@@ -777,6 +841,7 @@
    },
    {
     "src": "photos/geneva-alps.jpg",
+    "ar": 0.75,
     "alt": "An afternoon in the Alps"
    }
   ]
@@ -788,8 +853,6 @@
   // The map pop-up contents live in the JSON block above — edit them with editor.html.
   const LOCS = JSON.parse(document.getElementById('locs-data').textContent);
   const wrap = document.getElementById('mapwrap'), tip = document.getElementById('tip');
-  const dot  = i => document.querySelector('.loc[data-i="'+i+'"]');
-  const cards = i => document.querySelectorAll('.aff-item[data-loc="'+i+'"]');
 
   function show(i){
     const L = LOCS[i];
@@ -813,42 +876,85 @@
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, lastOrigin = null;
   const mcollage = document.getElementById('mcollage');
-  let viewOrder = [];
-  function renderCollage(L, focusFirstBtn){
-    const ph = L.photos || [];
+  // The journal desk: a place's prints are dealt onto a dot-grid page, taped
+  // and tilted. Slots are [left %, top %, width %, tilt deg]; the width is for
+  // a 4:3 print and gets rescaled so every print covers a similar area.
+  const MSLOTS = {
+    1: [[16,10,62,-1.6]],
+    2: [[5,8,50,-2.2],[52,14,40,2.4]],
+    3: [[4,8,46,-2.4],[49,4,40,1.8],[30,42,42,-1]],
+    4: [[3,5,42,-2.6],[47,3,38,2],[57,38,38,-1.4],[16,44,38,1.6]]
+  };
+  const src800 = u => u.replace(/\.jpg$/, '-800.jpg');
+  function settle(){
+    mcollage.querySelectorAll('.mon').forEach(t => { t.classList.remove('mon'); t.setAttribute('aria-pressed','false'); });
+    mcollage.classList.remove('has-on');
+  }
+  mcollage.addEventListener('click', settle); // tap the bare desk to set a print back down
+  function liftPrint(t){
+    const was = t.classList.contains('mon');
+    settle();
+    if (was) return;
+    t.style.animation = 'none'; // a click mid-deal must not freeze the lift
+    t.classList.add('mon'); t.setAttribute('aria-pressed','true');
+    mcollage.classList.add('has-on');
+    const cap = mcollage.querySelector('.mcap');
+    if (cap) cap.textContent = t.querySelector('img').alt || '';
+  }
+  function renderDesk(L){
+    const ph = (L.photos || []).slice(0, 4), n = ph.length;
     mcollage.innerHTML = '';
-    mcollage.dataset.n = Math.min(ph.length, 4);
-    viewOrder.forEach((pi, k) => {
-      const pt = ph[pi];
-      const t = document.createElement(k === 0 ? 'div' : 'button');
-      t.className = 'mtile' + (k === 0 ? ' feat' : '');
+    mcollage.dataset.n = n;
+    mcollage.setAttribute('role', 'group');
+    mcollage.setAttribute('aria-label', 'Photos: ' + L.place);
+    const word = document.createElement('span');
+    word.className = 'mword'; word.textContent = L.place.split(',')[0];
+    word.setAttribute('aria-hidden', 'true');
+    mcollage.appendChild(word);
+    const W = mcollage.clientWidth || 476, H = mcollage.clientHeight || 300;
+    (MSLOTS[n] || MSLOTS[4]).forEach((sl, k) => {
+      const pt = ph[k], t = document.createElement(n === 1 ? 'div' : 'button');
+      const ar = +pt.ar || 4/3;
+      let w = sl[2] * Math.sqrt(ar / (4/3));          // similar surface per print
+      const maxH = H * (0.97 - sl[1]/100) - 8;        // keep it on the page
+      w = Math.min(w, maxH * ar / W * 100, 96 - sl[0]);
+      t.className = 'mtile';
+      t.style.setProperty('--hl', sl[0] + '%');
+      t.style.setProperty('--ht', sl[1] + '%');
+      t.style.setProperty('--hw', w.toFixed(2) + '%');
+      t.style.setProperty('--ar', ar);
+      t.style.setProperty('--r', sl[3] + 'deg');
+      t.style.animationDelay = (k * .07) + 's';
+      const pr = document.createElement('div'); pr.className = 'mprint';
+      if (n > 1) { const tape = document.createElement('i'); tape.className = 'mtape'; pr.appendChild(tape); }
+      const win = document.createElement('div'); win.className = 'mwin';
       const im = document.createElement('img');
-      im.src = pt.src; im.alt = pt.alt || ''; im.decoding = 'async';
+      im.src = pt.src; im.alt = pt.alt || ''; im.decoding = 'async'; im.draggable = false;
+      im.srcset = src800(pt.src) + ' 800w, ' + pt.src + ' 1400w';
+      im.sizes = '(max-width:560px) 86vw, 460px';
+      im.onerror = () => { im.onerror = null; im.removeAttribute('srcset'); im.src = pt.src; };
+      im.style.animationDelay = (-k * 2.6) + 's';
       if (pt.pos) im.style.objectPosition = pt.pos;
-      t.appendChild(im);
-      if (k !== 0) {
+      win.appendChild(im); pr.appendChild(win); t.appendChild(pr);
+      if (n > 1) {
         t.type = 'button';
-        t.setAttribute('aria-label', 'Show large: ' + (pt.alt || 'photo'));
-        t.addEventListener('click', e => {
-          e.stopPropagation();
-          viewOrder = [pi].concat(viewOrder.filter(x => x !== pi));
-          renderCollage(L, true);
-        });
+        t.setAttribute('aria-pressed', 'false');
+        t.setAttribute('aria-label', 'View larger: ' + (pt.alt || 'photo ' + (k + 1)));
+        t.addEventListener('click', e => { e.stopPropagation(); liftPrint(t); });
       }
       mcollage.appendChild(t);
     });
-    if (focusFirstBtn) {
-      const b = mcollage.querySelector('button');
-      if (b) b.focus({preventScroll: true});
-    }
+    const cap = document.createElement('span');
+    cap.className = 'mcap'; cap.setAttribute('aria-hidden', 'true');
+    mcollage.appendChild(cap);
   }
   function fillModal(i){
     const L = LOCS[i]; cur = i;
     const ph = L.photos || [];
+    mcollage.classList.remove('has-on');
     if (ph.length) {
-      viewOrder = ph.map((_, k) => k);
       mimg.style.display = 'none';
-      renderCollage(L);
+      renderDesk(L);
     } else {
       mcollage.innerHTML = ''; mcollage.removeAttribute('data-n');
       mimg.style.display = '';
@@ -865,11 +971,11 @@
     const dx = lastOrigin.x - (r.left + r.width/2), dy = lastOrigin.y - (r.top + r.height/2);
     return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(.08) rotate(-4deg)';
   }
-  let lastFocus = null;
+  let lastFocus = null, lastOriginEl = null, inerted = [];
   function openModal(i, from){
     hide(); fillModal(i);
     mcard.classList.remove('swap-l','swap-r');
-    lastOrigin = null;
+    lastOrigin = null; lastOriginEl = from || null;
     // the card grows out of the dot (or card) that launched it
     if (from && !noMotion && !modal.classList.contains('open')) {
       const r = from.getBoundingClientRect();
@@ -878,6 +984,9 @@
       mcard.style.transform = originTransform();
       mcard.style.opacity = '0';
     }
+    // a true dialog: the page behind it leaves the tab order while it is open
+    inerted = [...document.body.children].filter(el => el !== modal && el.tagName !== 'SCRIPT' && !el.inert);
+    inerted.forEach(el => { el.inert = true; });
     modal.classList.add('open'); modal.inert = false;
     if (!lastFocus) lastFocus = document.activeElement;
     document.getElementById('mclose').focus({preventScroll:true});
@@ -887,13 +996,19 @@
     }
   }
   function closeModal(){
-    if (lastOrigin && !noMotion && modal.classList.contains('open')) {
-      mcard.style.transition = 'transform .26s cubic-bezier(.55,0,.8,.4),opacity .2s ease';
-      mcard.style.transform = originTransform();
-      mcard.style.opacity = '0';
-      setTimeout(() => { mcard.style.transition = ''; mcard.style.transform = ''; mcard.style.opacity = ''; }, 280);
+    // shrink back toward where the launching dot is NOW (it may have scrolled)
+    if (lastOriginEl && lastOriginEl.isConnected && !noMotion && modal.classList.contains('open')) {
+      const r = lastOriginEl.getBoundingClientRect();
+      if (r.width || r.height) {
+        lastOrigin = { x: r.left + r.width/2, y: r.top + r.height/2 };
+        mcard.style.transition = 'transform .26s cubic-bezier(.55,0,.8,.4),opacity .2s ease';
+        mcard.style.transform = originTransform();
+        mcard.style.opacity = '0';
+        setTimeout(() => { mcard.style.transition = ''; mcard.style.transform = ''; mcard.style.opacity = ''; }, 280);
+      }
     }
-    lastOrigin = null;
+    lastOrigin = null; lastOriginEl = null;
+    inerted.forEach(el => { el.inert = false; }); inerted = [];
     modal.classList.remove('open'); modal.inert = true;
     if (lastFocus) { if (lastFocus.isConnected) lastFocus.focus({preventScroll:true}); lastFocus = null; }
   }
@@ -906,30 +1021,38 @@
   document.getElementById('mclose').addEventListener('click', closeModal);
   document.getElementById('mprev').addEventListener('click', () => step(-1));
   document.getElementById('mnext').addEventListener('click', () => step(1));
+  let mrsz; // the desk bakes pixel clamps at render time, so a real resize re-deals it
+  addEventListener('resize', () => {
+    if (!modal.classList.contains('open') || !(LOCS[cur].photos || []).length) return;
+    clearTimeout(mrsz);
+    mrsz = setTimeout(() => { settle(); renderDesk(LOCS[cur]); }, 150);
+  });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      if (modal.classList.contains('open')) {
+        if (mcollage.classList.contains('has-on')) settle(); else closeModal();
+      } else {
+        hide(); // the map tip
+        document.documentElement.classList.add('tipesc'); // word tips (WCAG 1.4.13)
+      }
+    }
     else if (modal.classList.contains('open')) {
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
     }
   });
+  ['pointermove','focusin'].forEach(ev => addEventListener(ev, () => document.documentElement.classList.remove('tipesc')));
 
   document.querySelectorAll('.loc').forEach(g => {
     const i = +g.dataset.i;
-    const on  = () => { show(i); cards(i).forEach(c => c.classList.add('hot')); };
-    const off = () => { hide(); cards(i).forEach(c => c.classList.remove('hot')); };
+    const on  = () => show(i);
+    const off = () => hide();
     g.addEventListener('mouseenter', on);
     g.addEventListener('mouseleave', off);
     g.addEventListener('focus', on);
     g.addEventListener('blur', off);
     g.addEventListener('click', e => { e.stopPropagation(); openModal(i, g); });
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(i, g); } });
-  });
-  document.querySelectorAll('.aff-item[data-loc]').forEach(c => {
-    const i = +c.dataset.loc;
-    c.addEventListener('mouseenter', () => { show(i); dot(i).classList.add('hot'); });
-    c.addEventListener('mouseleave', () => { hide(); dot(i).classList.remove('hot'); });
-    c.addEventListener('click', e => { if (e.target.closest('a')) return; e.stopPropagation(); openModal(i, c); });
   });
   // place buttons under the map (shown on phones, where the dots are too small to tap)
   const chipBox = document.getElementById('placechips');
@@ -1028,6 +1151,7 @@
     const route = document.getElementById('route'), mpath = document.getElementById('routemaskpath');
     const pen = document.getElementById('pen'), glow = document.getElementById('penglow');
     const layer = document.getElementById('storyphotos'), hint = document.getElementById('maphint');
+    const HINT_IDLE = matchMedia('(hover: none)').matches ? 'tap a point' : 'hover or click a point';
     const cta = document.getElementById('mapcta');
     if (cta && matchMedia('(hover: none)').matches) cta.querySelector('.cta-text').textContent = 'Tap a place to learn more';
     if (!story || !route || !layer) { if (cta) cta.classList.add('show'); return; }
@@ -1094,6 +1218,9 @@
       fig.className = 'pcard';
       const im = document.createElement('img');
       im.alt = P.alt || ''; im.decoding = 'async';
+      im.srcset = P.src.replace(/\.jpg$/, '-800.jpg') + ' 800w, ' + P.src + ' 1400w';
+      im.sizes = '(max-width:720px) 60vw, 300px';
+      im.onerror = () => { im.onerror = null; im.removeAttribute('srcset'); im.src = P.src; };
       const cap = document.createElement('figcaption'), b = document.createElement('b'), s = document.createElement('span');
       b.textContent = again ? 'Back to ' + L.place.split(',')[0] : L.place;
       s.textContent = again ? (P.alt || '') : ((L.lines || [])[0] || '');
@@ -1152,7 +1279,7 @@
       document.querySelectorAll('#placechips .chip').forEach((c, i) => {
         if (on && !done && here >= 0 && i === STOPS[here]) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
-      if (hint) hint.textContent = done ? 'hover or tap a point' : 'scroll to follow the route';
+      if (hint) hint.textContent = done ? HINT_IDLE : 'scroll to follow the route';
       if (cta) cta.classList.toggle('show', !!done);
     }
     function update(){
@@ -1189,7 +1316,7 @@
       cards.forEach(c => c && c.fig.remove()); cards.length = 0;
       document.querySelectorAll('.loc').forEach(g => g.classList.remove('future', 'now'));
       document.querySelectorAll('#placechips .chip').forEach(c => c.removeAttribute('aria-current'));
-      if (hint) hint.textContent = 'hover or tap a point';
+      if (hint) hint.textContent = HINT_IDLE;
       if (cta) cta.classList.add('show');
     }
     function layout(){
