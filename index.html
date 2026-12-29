@@ -348,13 +348,23 @@
   .sec{scroll-margin-top:24px}
   .map svg.map-over{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
   .story.on .story-stage{position:sticky;top:var(--stage-top,24px)}
-  /* photos come in around the pinned map as the route reaches each place, hold still, then fade away */
+  /* one photo per stop, in a small card that points at its dot (whole photo, never cropped) */
   .story-photos{display:none}
   .story.on .story-photos{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
-  .sp{position:absolute;margin:0;border-radius:10px;overflow:hidden;opacity:0;visibility:hidden;background:var(--acc-tint);
-    box-shadow:0 2px 6px rgba(22,32,29,.08),0 22px 48px rgba(22,32,29,.18);will-change:opacity,transform}
-  .sp img{display:block;width:100%;height:100%;object-fit:cover}
-  html[data-theme="dark"] .sp{box-shadow:0 22px 48px rgba(0,0,0,.5)}
+  .pcard{position:absolute;left:0;top:0;margin:0;padding:6px 6px 0;border-radius:12px;background:var(--panel);
+    border:1px solid var(--line);box-shadow:0 2px 6px rgba(22,32,29,.06),0 18px 44px rgba(22,32,29,.17);
+    opacity:0;visibility:hidden;transform-origin:var(--px,50%) 100%;will-change:opacity,transform}
+  .pcard.below{transform-origin:var(--px,50%) 0}
+  .pcard img{display:block;margin:0 auto;max-width:100%;border-radius:8px;background:var(--acc-tint)}
+  .pcard figcaption{padding:8px 5px 10px;line-height:1.35}
+  .pcard figcaption b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+  .pcard figcaption span{display:block;margin-top:1px;font-size:12px;color:var(--dim)}
+  .pcard figcaption span:empty{display:none}
+  /* the little pointer down to the dot (or up, when the card sits below it) */
+  .pcard::after{content:"";position:absolute;left:var(--px,50%);bottom:-6px;width:11px;height:11px;margin-left:-6px;
+    background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+  .pcard.below::after{bottom:auto;top:-6px;transform:rotate(225deg)}
+  html[data-theme="dark"] .pcard{box-shadow:0 18px 44px rgba(0,0,0,.5)}
   html.js .story.on .loc .pt{transition:transform .55s cubic-bezier(.3,1.6,.4,1) var(--d,0s),r .25s ease,opacity .45s ease}
   .story.on .loc.future .pt{opacity:.28}
   .story.on .loc.future .halo{visibility:hidden}
@@ -1006,9 +1016,11 @@
     applyTheme(t);
   });
 
-  // ---- map story: the route draws itself as you scroll ----
+  // ---- map story: the route draws itself as you scroll, with one photo popping up at each stop ----
   // Stops in order, by place name (the part before the comma in the places data). A place can appear
   // twice for a return trip. Places not listed stay on the map (and their pop-ups work) but aren't on the route.
+  // Each stop shows that place's first photo (a return visit shows its next one), so reorder a place's photos
+  // in editor.html to change which one pops up.
   const ROUTE = ['New Smyrna Beach', 'Taipei', 'Cambridge', 'Hangzhou', 'Alxa League', 'Geneva', 'Cambridge'];
 
   (function mapStory(){
@@ -1024,11 +1036,7 @@
     if (STOPS.length < 2) STOPS = LOCS.map((_, i) => i);
     const N = STOPS.length, over = route.ownerSVGElement;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-    // Photos for each stop: all of the place's photos, coming in one after another.
-    // A return visit (Cambridge at the end) brings them all back at once.
-    const groups = STOPS.map(i => LOCS[i].photos || []);
-    const together = STOPS.map((i, k) => STOPS.indexOf(i) < k);
+    const ease = f => f < .5 ? 2 * f * f : 1 - Math.pow(2 - 2 * f, 2) / 2;
 
     // One arc per leg. Eastward legs bow north and westward (return) legs bow south, so out-and-back trips stay apart.
     let d = '';
@@ -1057,102 +1065,92 @@
     const cum = [0];
     legLen.forEach((L, j) => cum.push(cum[j] + L));   // route length up to each stop
 
-    // Scroll timeline, in screen heights of scrolling. At each stop the photos come in, then everything holds
-    // perfectly still for a stretch (HOLD) before they fade and the route moves on to the next stop.
-    const LEAD = 0.04, GAP = 0.08, FADE_IN = 0.09, HOLD = 0.35, FADE_OUT = 0.12;
-    const TR = 0.2, PAD0 = 0.15, PAD1 = 0.3;   // TR: each leg of the route; PAD0/PAD1: before the first stop, after the last
-    const start = (k, j) => LEAD + (together[k] ? 0 : GAP * j);   // when photo j of stop k starts to come in
-    const stay = groups.map((g, k) => g.length ? start(k, g.length - 1) + FADE_IN + HOLD + FADE_OUT : 0.3);
-    const T = stay.reduce((a, b) => a + b, 0) + (N - 1) * TR;
+    // Scroll timeline, in screen heights of scrolling (about 1.7 screens in all): a short pause at each stop while
+    // its photo is up, then a quick leg to the next one. PAD0 lets the section heading scroll away before the first
+    // photo pops up; PAD1 is the finished map before the page moves on.
+    const STAY = .12, TR = .08, PAD0 = .2, PAD1 = .15;
+    const sAt = k => PAD0 + k * (STAY + TR), eAt = k => sAt(k) + STAY;
+    const TOTAL = eAt(N - 1) + PAD1;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let on = false, stageTop = 0, stageH = 0, travel = 1, stateKey = '';
-
-    function where(u){
-      if (u >= T) return {k: N - 1, done: true, drawn: total};
-      for (let k = 0; k < N; k++) {
-        if (u <= stay[k]) return {k, s: u, drawn: cum[k]};
-        u -= stay[k];
-        if (k < N - 1) {
-          if (u <= TR) {
-            const f = clamp((u / TR - .08) / .84), e = f < .5 ? 2 * f * f : 1 - Math.pow(2 - 2 * f, 2) / 2;
-            return {k, leg: true, moving: f > 0 && f < 1, drawn: cum[k] + legLen[k] * e};
-          }
-          u -= TR;
-        }
-      }
-      return {k: N - 1, done: true, drawn: total};
-    }
-
-    // ---- photos: where each one sits (in the space above and below the pinned map), created when first needed ----
-    // slot = [above (0) or below (1) the map, x as a share of the screen width, size, how far down its band it sits]
-    const WIDE = [[0, .07, 1, .5], [1, .6, .84, .3], [0, .62, .78, .82], [1, .17, .92, .62]];
-    const NARROW = [[0, .04, 1, .4], [1, .5, .9, .3], [0, .55, .8, .85], [1, .06, .86, .7]];
-    let spots = [];
-    const els = [];
     const vw = () => document.documentElement.clientWidth || innerWidth;   // the page's real width (phones can report more while loading)
+
+    // ---- one photo per stop, in a small card that points at its dot ----
+    const visitNo = STOPS.map((i, k) => STOPS.slice(0, k).filter(j => j === i).length);
+    const cards = [];
+    let dots = [], stageLeft = 0;
     function measure(){
-      const W = vw(), narrow = W <= 720, left = stage.getBoundingClientRect().left;
-      const above = stageTop, below = innerHeight - stageTop - stageH;
-      spots = groups.map((g, k) => g.map((_, j) => {
-        const [band, fx0, size, v] = (narrow ? NARROW : WIDE)[j % 4];
-        const room = band ? below : above;
-        let h = clamp(room - (band || !narrow ? 30 : 86), 90, 220), w = h * 4 / 3;
-        if (narrow) { w = Math.min(w, W * .46); h = w * .75; }
-        w = Math.round(w * size); h = Math.round(h * size);
-        const fx = k % 2 ? 1 - fx0 - w / W : fx0;   // mirror every other stop
-        const x = clamp(fx * W, 14, W - w - 14);
-        const top = narrow ? 64 : 8;                          // on phones, stay clear of the dark-mode button
-        const y = band ? stageTop + stageH + 8 + (room - h - 16) * v : top + Math.max(0, room - top - h - 8) * v;
-        return {left: Math.round(x - left), top: Math.round(y - stageTop), w, h};
-      }));
-      els.forEach((list, k) => list && list.forEach((fig, j) => place(fig, spots[k][j])));
+      const sr = stage.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      stageLeft = sr.left;
+      dots = STOPS.map(i => ({x: wr.left - sr.left + LOCS[i].x / 1000 * wr.width, y: wr.top - sr.top + LOCS[i].y / 403 * wr.height}));
+      cards.forEach((c, k) => c && placeCard(k));
     }
-    function place(fig, p){ Object.assign(fig.style, {left: p.left + 'px', top: p.top + 'px', width: p.w + 'px', height: p.h + 'px'}); }
-    function photosFor(k){
-      if (els[k]) return els[k];
-      els[k] = groups[k].map((P, j) => {
-        const fig = document.createElement('figure'); fig.className = 'sp';
-        const im = document.createElement('img'); im.src = P.src; im.alt = ''; im.decoding = 'async';
-        if (P.pos) im.style.objectPosition = P.pos;
-        fig.appendChild(im); layer.appendChild(fig); place(fig, spots[k][j]);
-        return fig;
-      });
-      return els[k];
+    function cardFor(k){
+      if (cards[k] !== undefined) return cards[k];
+      const L = LOCS[STOPS[k]], ph = L.photos || [];
+      if (!ph.length) return (cards[k] = null);
+      const P = ph[visitNo[k] % ph.length], again = visitNo[k] > 0;
+      const fig = document.createElement('figure');
+      fig.className = 'pcard';
+      const im = document.createElement('img');
+      im.alt = P.alt || ''; im.decoding = 'async';
+      const cap = document.createElement('figcaption'), b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = again ? 'Back to ' + L.place.split(',')[0] : L.place;
+      s.textContent = again ? (P.alt || '') : ((L.lines || [])[0] || '');
+      cap.append(b, s); fig.append(im, cap); layer.appendChild(fig);
+      cards[k] = {fig, im, a: -1};
+      im.addEventListener('load', () => placeCard(k), {once: true});
+      im.src = P.src;
+      placeCard(k);
+      return cards[k];
     }
-    let lit = -1;
-    function clearPhotos(){
-      if (lit < 0) return;
-      (els[lit] || []).forEach(fig => { fig.style.opacity = 0; fig.style.visibility = 'hidden'; });
-      lit = -1;
+    function placeCard(k){
+      const c = cards[k], dot = dots[k];
+      if (!c || !dot) return;
+      const W = vw(), narrow = W <= 720, H = innerHeight;
+      const ar = c.im.naturalWidth ? c.im.naturalWidth / c.im.naturalHeight : 4 / 3;
+      const GAP = 16, CAP = 58;                              // space between card and dot; caption height
+      const topMin = narrow ? 66 : 14;                       // clear of the top edge (and the dark-mode button on phones)
+      const onScreenY = stageTop + dot.y;                    // where the dot sits while the map is pinned
+      let ih = Math.min(narrow ? 160 : 220, onScreenY - GAP - topMin - CAP - 12);
+      let below = false;
+      if (ih < 100) { below = true; ih = Math.min(narrow ? 160 : 220, H - onScreenY - GAP - CAP - 24); }
+      if (ar < 1) ih = Math.min(ih, narrow ? 150 : 200);     // tall photos a little shorter
+      let iw = ih * ar;
+      const maxW = narrow ? W - 44 : 320;
+      if (iw > maxW) { iw = maxW; ih = iw / ar; }
+      const cw = Math.round(Math.max(iw, narrow ? 190 : 210) + 12);   // tall photos get a wider card so the caption fits
+      c.im.style.width = Math.round(iw) + 'px'; c.im.style.height = Math.round(ih) + 'px';
+      c.fig.style.width = cw + 'px';
+      const ch = c.fig.offsetHeight || Math.round(ih + 6 + CAP);
+      const left = clamp(dot.x - cw / 2, 12 - stageLeft, W - 12 - stageLeft - cw);   // stays on screen
+      c.fig.style.left = Math.round(left) + 'px';
+      c.fig.style.top = Math.round(below ? dot.y + GAP : dot.y - GAP - ch) + 'px';
+      c.fig.style.setProperty('--px', Math.round(clamp(dot.x - left, 16, cw - 16)) + 'px');
+      c.fig.classList.toggle('below', below);
     }
-    function paintPhotos(k, s){
-      if (lit !== k) clearPhotos();
-      photosFor(k).forEach((fig, j) => {
-        const fin = clamp((s - start(k, j)) / FADE_IN);   // coming in (one after another, or all at once)
-        const fout = clamp((stay[k] - s) / FADE_OUT);     // fading away together before the next leg
-        const a = fin * fout, e = 1 - Math.pow(1 - fin, 3);
-        fig.style.opacity = a.toFixed(3);
-        fig.style.visibility = a > 0 ? 'visible' : 'hidden';
-        // a small rise on the way in and on the way out; perfectly still in between
-        fig.style.transform = 'translateY(' + ((1 - e) * 12 - (1 - fout) * 10).toFixed(1) + 'px) scale(' + (.985 + .015 * e).toFixed(3) + ')';
-      });
-      lit = k;
+    function paintCards(U){
+      for (let k = 0; k < N; k++) {
+        // fades in as the line arrives, holds while you're at the stop, fades as the line moves on
+        const a = clamp((U - (sAt(k) - .02)) / .04) * clamp((eAt(k) + .035 - U) / .035);
+        const c = a > 0 ? cardFor(k) : cards[k];
+        if (!c || Math.abs(c.a - a) < .002) continue;
+        c.a = a;
+        c.fig.style.opacity = a.toFixed(3);
+        c.fig.style.visibility = a > 0 ? 'visible' : 'hidden';
+        c.fig.style.transform = 'translateY(' + ((1 - a) * (c.fig.classList.contains('below') ? -8 : 8)).toFixed(1) + 'px) scale(' + (.96 + .04 * a).toFixed(3) + ')';
+      }
     }
 
-    // the map's own tooltip names the place while you're there
-    let tipFor = -1;
-    function tipOn(k){ if (tipFor !== k || !tip.classList.contains('show')) { show(STOPS[k]); tipFor = k; } }
-    function tipOff(){ if (tipFor !== -1) { hide(); tipFor = -1; } }
-
-    function setDots(k, done){
-      const here = STOPS[k], seen = new Set(STOPS.slice(0, k + 1));
+    function setDots(here, done){
+      const seen = new Set(STOPS.slice(0, here + 1));
       document.querySelectorAll('.loc').forEach(g => {
         const i = +g.dataset.i;
         g.classList.toggle('future', on && !done && !seen.has(i));
-        g.classList.toggle('now', on && !done && i === here);
+        g.classList.toggle('now', on && !done && here >= 0 && i === STOPS[here]);
       });
       document.querySelectorAll('#placechips .chip').forEach((c, i) => {
-        if (on && !done && i === here) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+        if (on && !done && here >= 0 && i === STOPS[here]) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
       if (hint) hint.textContent = done ? 'hover or tap a point' : 'scroll to follow the route';
       if (cta) cta.classList.toggle('show', !!done);
@@ -1160,20 +1158,27 @@
     function update(){
       if (!on) return;
       const r = story.getBoundingClientRect();
-      const p = clamp((stageTop - r.top) / travel);
-      const w = where(Math.max(0, p * (PAD0 + T + PAD1) - PAD0));
-      mpath.style.strokeDashoffset = (total - w.drawn).toFixed(1);
-      if (w.moving) {
-        const pt = route.getPointAtLength(w.drawn);
+      const U = clamp((stageTop - r.top) / travel) * TOTAL;
+      let here = -1, drawn = 0, moving = false;
+      for (let k = 0; k < N; k++) {
+        if (U >= sAt(k) - .02) here = k;
+        if (U < sAt(k)) continue;
+        drawn = cum[k];
+        if (k < N - 1 && U > eAt(k)) {                         // on the leg to the next stop
+          const f = clamp((U - eAt(k)) / TR);
+          drawn = cum[k] + legLen[k] * ease(f); moving = f > 0 && f < 1;
+        }
+      }
+      const done = U >= eAt(N - 1) + .045;
+      mpath.style.strokeDashoffset = (total - drawn).toFixed(1);
+      if (moving) {
+        const pt = route.getPointAtLength(drawn);
         for (const c of [pen, glow]) { c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', pt.y.toFixed(1)); c.classList.add('show'); }
       } else { pen.classList.remove('show'); glow.classList.remove('show'); }
-      const key = w.k + (w.done ? 'done' : '');
-      if (key !== stateKey) { stateKey = key; setDots(w.k, !!w.done); }
-      if (w.done || w.leg) { tipOff(); clearPhotos(); }
-      else {
-        tipOn(w.k); paintPhotos(w.k, w.s);
-        if (w.k + 1 < N) photosFor(w.k + 1);   // load the next place's photos ahead of time (they stay hidden)
-      }
+      const key = here + (done ? 'done' : '');
+      if (key !== stateKey) { stateKey = key; setDots(here, done); hide(); }
+      paintCards(U);
+      if (here >= 0 && here + 1 < N) cardFor(here + 1);         // load the next stop's photo ahead of time (hidden)
       // once the route is done, this is just the regular map: hover a point, click for its panel
     }
     function staticRoute(){
@@ -1181,7 +1186,7 @@
       story.classList.remove('on'); story.style.height = '';
       route.removeAttribute('mask');
       pen.classList.remove('show'); glow.classList.remove('show');
-      clearPhotos(); layer.textContent = ''; els.length = 0; tipOff();
+      cards.forEach(c => c && c.fig.remove()); cards.length = 0;
       document.querySelectorAll('.loc').forEach(g => g.classList.remove('future', 'now'));
       document.querySelectorAll('#placechips .chip').forEach(c => c.removeAttribute('aria-current'));
       if (hint) hint.textContent = 'hover or tap a point';
@@ -1194,8 +1199,12 @@
       on = true;
       stageH = stage.offsetHeight;
       if (stageH > innerHeight - 40) { staticRoute(); return; }   // window too short to pin the map
-      stageTop = Math.max(16, Math.round((innerHeight - stageH) / 2));
-      travel = Math.round((PAD0 + T + PAD1) * innerHeight);
+      // the map pins in the middle of the screen, or lower when that leaves too little room above it for a photo
+      const narrow = vw() <= 720, sr = stage.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      const topDot = wr.top - sr.top + Math.min(...STOPS.map(i => LOCS[i].y)) / 403 * wr.height;
+      const need = (narrow ? 66 : 14) + 12 + 58 + (narrow ? 160 : 220) + 16 - topDot;
+      stageTop = Math.round(clamp(Math.max((innerHeight - stageH) / 2, need), 16, innerHeight - stageH - 20));
+      travel = Math.round(TOTAL * innerHeight);
       story.style.setProperty('--stage-top', stageTop + 'px');
       story.style.height = (stageH + travel) + 'px';
       route.setAttribute('mask', 'url(#routemask)');
