@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#FBF8F2">
 <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="canonical" href="https://jacobhf.com/">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="Jacob H. Friedman">
 <meta property="og:description" content="Exploring how a changing environment shapes living systems.">
 <meta property="og:site_name" content="Jacob H. Friedman">
@@ -25,6 +26,7 @@
   "name": "Jacob Harry Friedman",
   "alternateName": ["Jacob Friedman", "Jacob H. Friedman"],
   "url": "https://jacobhf.com/",
+  "image": "https://jacobhf.com/photos/portrait.jpg",
   "email": "mailto:jacobfriedman@college.harvard.edu",
   "description": "Junior at Harvard College from New Smyrna Beach, Florida, working where environment meets human health: fission-yeast genetics at Harvard Medical School, desert-soil microbiology at Zhejiang University, and TB-vaccine readiness with the Stop TB Partnership in Geneva.",
   "affiliation": {"@type": "CollegeOrUniversity", "name": "Harvard College", "url": "https://college.harvard.edu/"},
@@ -62,7 +64,7 @@
     --acc-sel:rgba(14,124,107,.18); --acc-ring:rgba(14,124,107,.45);
     --glow1:rgba(14,124,107,.14); --glow2:rgba(201,131,63,.11);
     --veil:rgba(251,248,242,.92);
-    --wash1:rgba(14,124,107,.09); --wash2:rgba(201,131,63,.085);
+    --wash1:rgba(14,124,107,.12); --wash2:rgba(201,131,63,.12);
     --sans:'Space Grotesk',-apple-system,'Helvetica Neue',Arial,sans-serif;
     color-scheme:light;
   }
@@ -74,7 +76,7 @@
     --acc-sel:rgba(67,191,162,.30); --acc-ring:rgba(67,191,162,.55);
     --glow1:rgba(67,191,162,.10); --glow2:rgba(218,154,88,.08);
     --veil:rgba(18,26,23,.92);
-    --wash1:rgba(67,191,162,.085); --wash2:rgba(218,154,88,.055);
+    --wash1:rgba(67,191,162,.10); --wash2:rgba(218,154,88,.07);
     color-scheme:dark;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -97,8 +99,8 @@
 
   /* background: one quiet, static gradient (teal from the top-left, warm sand toward the bottom-right) */
   .wash{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(120% 85% at 0% 0%,var(--wash1),transparent 62%),
-               radial-gradient(110% 85% at 100% 100%,var(--wash2),transparent 62%)}
+    background:radial-gradient(80% 65% at 10% -5%,var(--wash1),transparent 72%),
+               radial-gradient(75% 65% at 95% 105%,var(--wash2),transparent 72%)}
 
   main{position:relative;z-index:1;width:100%;max-width:940px;margin:0 auto;
        padding:72px 32px 40px;flex:1}
@@ -176,21 +178,15 @@
 
   /* ---- affiliations ---- */
   .label{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
-  .aff-list{margin-top:2px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .aff-item{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;
-    transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
-  .aff-item[data-loc]{cursor:pointer}
-  .aff-item.hot,.aff-item[data-loc]:hover{border-color:var(--acc-ring)}
-  .aff-item[data-loc]:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,32,29,.08)}
+  /* research: one block per position, stacked as a list */
+  .aff-list{margin-top:2px;display:flex;flex-direction:column;gap:12px}
+  .aff-item{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:18px 22px}
+  .aff-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px}
   .aff-item .org{font-weight:600;font-size:15.5px;letter-spacing:-.01em}
-  .aff-item .dept{margin-top:4px;font-size:13.5px;color:var(--dim)}
-  .aff-item{display:flex;flex-direction:column}
-  .aff-item .yr{color:var(--faint);white-space:nowrap}
-  .aff-item .what{margin-top:10px;font-size:14px;line-height:1.55;color:var(--dim)}
-  /* small cue that the cards open the photo pop-ups */
-  .aff-item[data-loc]::after{content:"Photos →";margin-top:auto;padding-top:14px;font-size:12px;font-weight:500;
-    letter-spacing:.03em;color:var(--acc);opacity:.75;transition:opacity .25s ease}
-  .aff-item.hot::after,.aff-item[data-loc]:hover::after{opacity:1}
+  .aff-item .yr{font-size:13px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .aff-item .dept{margin-top:3px;font-size:13.5px;color:var(--dim)}
+  .aff-item .what{margin-top:8px;font-size:14px;line-height:1.55;color:var(--dim);max-width:640px;text-wrap:pretty}
+  .aff-item .fund{margin-top:10px;font-size:12.5px;color:var(--faint)}
   /* upcoming position: dashed and unfilled so it reads as "not yet" */
   .aff-item.next{background:transparent;border-style:dashed}
 
@@ -253,9 +249,9 @@
   .gallery .slot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:12px;background:var(--acc-tint);
     display:grid;place-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
   .sec-body p.gallery-note{margin-top:18px;font-size:14px}
+  .sec-body p.gallery-note+p.gallery-note{margin-top:10px}
 
   /* ---- pop-up ---- */
-  .aff-item[data-loc]{cursor:pointer}
   .modal{position:fixed;inset:0;z-index:100;background:rgba(22,32,29,.45);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     display:grid;place-items:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -352,7 +348,7 @@
   .sec{scroll-margin-top:24px}
   .map svg.map-over{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
   .story.on .story-stage{position:sticky;top:var(--stage-top,24px)}
-  /* photos drift in around the pinned map as the route reaches each place, then fade away */
+  /* photos come in around the pinned map as the route reaches each place, hold still, then fade away */
   .story-photos{display:none}
   .story.on .story-photos{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
   .sp{position:absolute;margin:0;border-radius:10px;overflow:hidden;opacity:0;visibility:hidden;background:var(--acc-tint);
@@ -364,6 +360,16 @@
   .story.on .loc.future .halo{visibility:hidden}
   .story.on .loc.now .pt{r:8}
   .chip[aria-current="true"]{border-color:var(--acc);color:var(--acc);background:var(--acc-tint)}
+  /* once the route is done (or the map is static), one last caption invites a click */
+  .map-cta{position:absolute;left:50%;bottom:12px;z-index:4;display:flex;align-items:center;gap:9px;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px 8px 12px;
+    box-shadow:0 12px 30px rgba(22,32,29,.14);font-size:13px;line-height:1.4;font-weight:500;color:var(--ink);
+    white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,8px);
+    transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.3,1.1)}
+  .map-cta.show{opacity:1;transform:translate(-50%,0);transition-delay:.25s}   /* let the last place label clear first */
+  .mapwrap:has(.tip.show) .map-cta{opacity:0;transition-delay:0s}
+  .cta-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-tint)}
+  html[data-theme="dark"] .map-cta{box-shadow:0 12px 30px rgba(0,0,0,.45)}
 
   /* ---- arrebol: the page catches the sunset while you hover the word ---- */
   .dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
@@ -388,7 +394,6 @@
     main{padding:52px 22px 32px}
     .hero{grid-template-columns:1fr;gap:30px}
     .portrait{order:-1;width:176px}
-    .aff-list{grid-template-columns:1fr}
     .place-chips{display:flex}
     .gallery{grid-template-columns:repeat(2,1fr)}
 
@@ -399,6 +404,8 @@
     .map{padding:12px 8px 8px}
     .tip{white-space:normal;left:50% !important;top:auto !important;bottom:10px;transform:translateX(-50%);max-width:86%;width:max-content}
     .tip::after{display:none}
+    .tip.show{transform:translateX(-50%)}
+    .story.on .tip .d{display:none}
     .coords{display:none}
     footer{padding:20px 22px 30px}
   }
@@ -438,9 +445,9 @@
   <section class="sec reveal" id="about">
     <div class="label">About</div>
     <div class="sec-body"><!-- ED:about -->
-    <p>Hi! I'm a junior at Harvard from New Smyrna Beach, FL studying Human Developmental and Regenerative Biology, with coursework in enviro sci, neurobio, linguistics, and 中文.</p>
-    <p>Between a childhood on Florida's estuaries and working on research projects in Boston, China, and Switzerland, I've learned how profoundly we shape our environment, and how it shapes us in return.</p>
-    <p>Outside the lab, you can find me sidequesting with friends, trying new eats, taking long walks along the Charles, learning languages, and volunteering with PBHA.</p>
+    <p>Hi! I'm a junior at Harvard from New Smyrna Beach, FL studying Human Developmental and Regenerative Biology, with coursework in enviro sci, neurobio, linguistics, and Chinese (中文).</p>
+    <p>Between living near Florida's estuaries my whole life and working on research projects at Harvard, in China, and in Switzerland, I've learned how profoundly we shape our environment, and how it shapes us in return.</p>
+    <p>Outside the lab, you can find me sidequesting with friends, attempting to cook/bake, trying <a href="https://beliapp.co/app/jacobhf" target="_blank" rel="noopener">new eats</a>, taking long walks along the Charles River, volunteering with <a href="https://www.pbha.org/mission-and-impact" target="_blank" rel="noopener">PBHA</a>, and learning languages.</p>
     <!-- /ED:about -->
     <p class="faves">A few favorites I've collected along the way: <span class="word" tabindex="0">记忆犹新<span class="word-tip">a memory still fresh</span></span>, <span class="word" tabindex="0">flâner<span class="word-tip">to wander with no destination</span></span>, and <span class="word" tabindex="0">arrebol<span class="word-tip">the red glow of clouds at sunset</span></span>.</p></div>
   </section>
@@ -509,6 +516,7 @@
         </svg>
         <div class="tip" id="tip" role="status"></div>
         <div class="coords" id="coords" aria-hidden="true"></div>
+        <div class="map-cta" id="mapcta"><span class="cta-dot" aria-hidden="true"></span><span class="cta-text">Click a place to learn more</span></div>
       </div>
       <div class="place-chips" id="placechips"></div>
     </div>
@@ -521,24 +529,26 @@
   <section class="sec reveal" id="research">
     <div class="label">Research</div>
     <div class="aff-list"><!-- ED:aff -->
-      <div class="aff-item" data-loc="2">
-        <div class="org">Harvard Medical School</div>
-        <div class="dept"><a href="https://moazed.hms.harvard.edu/" target="_blank" rel="noopener">Moazed Lab</a>, Cell Biology · <span class="yr">2025–26</span></div>
+      <div class="aff-item">
+        <div class="aff-top"><div class="org">Harvard Medical School</div><div class="yr">2025–26</div></div>
+        <div class="dept"><a href="https://moazed.hms.harvard.edu/" target="_blank" rel="noopener">Moazed Lab</a>, Cell Biology</div>
         <div class="what">Trained in yeast genetics; analyzed replisome proteins and generated a knockout strain</div>
       </div>
-      <div class="aff-item" data-loc="5">
-        <div class="org">Stop TB Partnership</div>
-        <div class="dept">Hosted by UNOPS, Geneva · <span class="yr">2026</span></div>
+      <div class="aff-item">
+        <div class="aff-top"><div class="org">United Nations Office for Project Services</div><div class="yr">2026</div></div>
+        <div class="dept"><a href="https://www.stoptb.org/" target="_blank" rel="noopener">Stop TB Partnership</a>, Geneva</div>
         <div class="what">Led data analysis for a survey of 1,424 respondents in 86 countries on readiness for new TB vaccines</div>
+        <div class="fund">Supported by the Harvard Global Health Institute and the Institute of Politics</div>
       </div>
-      <div class="aff-item" data-loc="3">
-        <div class="org">Zhejiang University</div>
-        <div class="dept"><a href="http://lsi.zju.edu.cn/jianglab_exposome/list.htm" target="_blank" rel="noopener">Jiang Lab</a>, Life Sciences Institute · <span class="yr">2025</span></div>
+      <div class="aff-item">
+        <div class="aff-top"><div class="org">Zhejiang University</div><div class="yr">2025</div></div>
+        <div class="dept"><a href="http://lsi.zju.edu.cn/jianglab_exposome/list.htm" target="_blank" rel="noopener">Jiang Lab</a>, Life Sciences Institute</div>
         <div class="what">How pioneer microbes start turning Tengger Desert sand into soil</div>
+        <div class="fund">Supported by the Harvard China Fund</div>
       </div>
       <div class="aff-item next">
-        <div class="org">Broad Institute</div>
-        <div class="dept"><a href="https://www.buenrostrolab.com/" target="_blank" rel="noopener">Buenrostro Lab</a> · <span class="yr">Starting January 2027</span></div>
+        <div class="aff-top"><div class="org">Broad Institute</div><div class="yr">Starting January 2027</div></div>
+        <div class="dept"><a href="https://www.buenrostrolab.com/" target="_blank" rel="noopener">Buenrostro Lab</a></div>
       </div>
     <!-- /ED:aff --></div>
 
@@ -560,6 +570,7 @@
         <figure><div class="slot">Photo</div></figure>
         <figure><div class="slot">Photo</div></figure>
       </div>
+      <p class="gallery-note">Even though photos don't do justice to the emotions of a moment, I love capturing it on camera when I can. I take photos for fun and to reminisce.</p>
       <p class="gallery-note">My photo “Reflection of Life at Niushoushan” won Best of Category in Architecture at the 2025 Fairbank Center Photography Contest, and my photos have run in <a href="https://news.harvard.edu/gazette/story/2026/02/funding-innovative-approaches-to-belonging/" target="_blank" rel="noopener">The Harvard Gazette</a>.</p>
     </div>
   </section>
@@ -740,7 +751,7 @@
    "Stop TB Partnership · hosted by UNOPS, 2026"
   ],
   "img": "linear-gradient(165deg,#18323C,#3A6A80 55%,#88AFC2)",
-  "para": "In summer 2026 I interned with the <a href=\"https://www.stoptb.org/\" target=\"_blank\" rel=\"noopener\">Stop TB Partnership</a> (hosted by UNOPS), where I led the data analysis for <em>From Readiness to Action</em>, a survey of 1,424 respondents in 86 countries on readiness for new TB vaccines. The internship was funded by the <a href=\"https://globalhealth.harvard.edu/engage-with-us/student-engagement/student-funding-internship/cohort-2026/\" target=\"_blank\" rel=\"noopener\">Harvard Global Health Institute</a>.",
+  "para": "In summer 2026 I interned with the <a href=\"https://www.stoptb.org/\" target=\"_blank\" rel=\"noopener\">Stop TB Partnership</a> (hosted by UNOPS), where I led the data analysis for <em>From Readiness to Action</em>, a survey of 1,424 respondents in 86 countries on readiness for new TB vaccines. The internship was funded by the <a href=\"https://globalhealth.harvard.edu/engage-with-us/student-engagement/student-funding-internship/cohort-2026/\" target=\"_blank\" rel=\"noopener\">Harvard Global Health Institute</a> and the Institute of Politics.",
   "photos": [
    {
     "src": "photos/geneva-who.jpg",
@@ -1005,22 +1016,19 @@
     const route = document.getElementById('route'), mpath = document.getElementById('routemaskpath');
     const pen = document.getElementById('pen'), glow = document.getElementById('penglow');
     const layer = document.getElementById('storyphotos'), hint = document.getElementById('maphint');
-    if (!story || !route || !layer) return;
+    const cta = document.getElementById('mapcta');
+    if (cta && matchMedia('(hover: none)').matches) cta.querySelector('.cta-text').textContent = 'Tap a place to learn more';
+    if (!story || !route || !layer) { if (cta) cta.classList.add('show'); return; }
     const idx = name => LOCS.findIndex(L => L.place.split(',')[0].trim().toLowerCase() === name.trim().toLowerCase());
     let STOPS = ROUTE.map(idx).filter(i => i >= 0);
     if (STOPS.length < 2) STOPS = LOCS.map((_, i) => i);
     const N = STOPS.length, over = route.ownerSVGElement;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-    // Photos for each stop. A place visited twice splits its photos between the visits, so every photo shows once.
-    const visits = {}, seenBefore = {};
-    STOPS.forEach(i => { visits[i] = (visits[i] || 0) + 1; });
-    const groups = STOPS.map(i => {
-      const ph = LOCS[i].photos || [], v = (seenBefore[i] = (seenBefore[i] || 0) + 1) - 1;
-      const per = Math.ceil(ph.length / visits[i]);
-      const g = ph.slice(v * per, (v + 1) * per);
-      return (g.length || !ph.length) ? g : [ph[0]];
-    });
+    // Photos for each stop: all of the place's photos, coming in one after another.
+    // A return visit (Cambridge at the end) brings them all back at once.
+    const groups = STOPS.map(i => LOCS[i].photos || []);
+    const together = STOPS.map((i, k) => STOPS.indexOf(i) < k);
 
     // One arc per leg. Eastward legs bow north and westward (return) legs bow south, so out-and-back trips stay apart.
     let d = '';
@@ -1049,9 +1057,12 @@
     const cum = [0];
     legLen.forEach((L, j) => cum.push(cum[j] + L));   // route length up to each stop
 
-    // Scroll timeline: a stay at each stop (its photos drift in, then fade away), then a leg to the next stop.
-    const STAY = 0.16, PER = 0.05, TR = 0.2, PAD = 0.2;   // in viewport heights
-    const stay = groups.map(g => STAY + PER * Math.max(1, g.length));
+    // Scroll timeline, in screen heights of scrolling. At each stop the photos come in, then everything holds
+    // perfectly still for a stretch (HOLD) before they fade and the route moves on to the next stop.
+    const LEAD = 0.04, GAP = 0.08, FADE_IN = 0.09, HOLD = 0.35, FADE_OUT = 0.12;
+    const TR = 0.2, PAD0 = 0.15, PAD1 = 0.3;   // TR: each leg of the route; PAD0/PAD1: before the first stop, after the last
+    const start = (k, j) => LEAD + (together[k] ? 0 : GAP * j);   // when photo j of stop k starts to come in
+    const stay = groups.map((g, k) => g.length ? start(k, g.length - 1) + FADE_IN + HOLD + FADE_OUT : 0.3);
     const T = stay.reduce((a, b) => a + b, 0) + (N - 1) * TR;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let on = false, stageTop = 0, stageH = 0, travel = 1, stateKey = '';
@@ -1059,7 +1070,7 @@
     function where(u){
       if (u >= T) return {k: N - 1, done: true, drawn: total};
       for (let k = 0; k < N; k++) {
-        if (u <= stay[k]) return {k, f: u / stay[k], drawn: cum[k]};
+        if (u <= stay[k]) return {k, s: u, drawn: cum[k]};
         u -= stay[k];
         if (k < N - 1) {
           if (u <= TR) {
@@ -1114,15 +1125,16 @@
       (els[lit] || []).forEach(fig => { fig.style.opacity = 0; fig.style.visibility = 'hidden'; });
       lit = -1;
     }
-    function paintPhotos(k, f){
+    function paintPhotos(k, s){
       if (lit !== k) clearPhotos();
-      const list = photosFor(k), n = list.length;
-      list.forEach((fig, j) => {
-        const t0 = n > 1 ? .6 * j / n : 0;                        // they arrive one after another...
-        const a = clamp((f - t0) / .15) * clamp((1 - f) / .25);   // ...and fade away together before the next leg
+      photosFor(k).forEach((fig, j) => {
+        const fin = clamp((s - start(k, j)) / FADE_IN);   // coming in (one after another, or all at once)
+        const fout = clamp((stay[k] - s) / FADE_OUT);     // fading away together before the next leg
+        const a = fin * fout, e = 1 - Math.pow(1 - fin, 3);
         fig.style.opacity = a.toFixed(3);
         fig.style.visibility = a > 0 ? 'visible' : 'hidden';
-        fig.style.transform = 'translateY(' + ((.5 - f) * 28).toFixed(1) + 'px) scale(' + (.985 + .015 * clamp((f - t0) / .15)).toFixed(3) + ')';
+        // a small rise on the way in and on the way out; perfectly still in between
+        fig.style.transform = 'translateY(' + ((1 - e) * 12 - (1 - fout) * 10).toFixed(1) + 'px) scale(' + (.985 + .015 * e).toFixed(3) + ')';
       });
       lit = k;
     }
@@ -1143,12 +1155,13 @@
         if (on && !done && i === here) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
       if (hint) hint.textContent = done ? 'hover or tap a point' : 'scroll to follow the route';
+      if (cta) cta.classList.toggle('show', !!done);
     }
     function update(){
       if (!on) return;
       const r = story.getBoundingClientRect();
       const p = clamp((stageTop - r.top) / travel);
-      const w = where(Math.max(0, p * (T + 2 * PAD) - PAD));
+      const w = where(Math.max(0, p * (PAD0 + T + PAD1) - PAD0));
       mpath.style.strokeDashoffset = (total - w.drawn).toFixed(1);
       if (w.moving) {
         const pt = route.getPointAtLength(w.drawn);
@@ -1158,7 +1171,7 @@
       if (key !== stateKey) { stateKey = key; setDots(w.k, !!w.done); }
       if (w.done || w.leg) { tipOff(); clearPhotos(); }
       else {
-        tipOn(w.k); paintPhotos(w.k, w.f);
+        tipOn(w.k); paintPhotos(w.k, w.s);
         if (w.k + 1 < N) photosFor(w.k + 1);   // load the next place's photos ahead of time (they stay hidden)
       }
       // once the route is done, this is just the regular map: hover a point, click for its panel
@@ -1172,6 +1185,7 @@
       document.querySelectorAll('.loc').forEach(g => g.classList.remove('future', 'now'));
       document.querySelectorAll('#placechips .chip').forEach(c => c.removeAttribute('aria-current'));
       if (hint) hint.textContent = 'hover or tap a point';
+      if (cta) cta.classList.add('show');
     }
     function layout(){
       if (reduce) { staticRoute(); return; }
@@ -1181,7 +1195,7 @@
       stageH = stage.offsetHeight;
       if (stageH > innerHeight - 40) { staticRoute(); return; }   // window too short to pin the map
       stageTop = Math.max(16, Math.round((innerHeight - stageH) / 2));
-      travel = Math.round((T + 2 * PAD) * innerHeight);
+      travel = Math.round((PAD0 + T + PAD1) * innerHeight);
       story.style.setProperty('--stage-top', stageTop + 'px');
       story.style.height = (stageH + travel) + 'px';
       route.setAttribute('mask', 'url(#routemask)');
