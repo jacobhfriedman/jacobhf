@@ -272,53 +272,26 @@
   .modal-img{aspect-ratio:16/9;background-size:cover;background-position:center}
   .modal.open .modal-img{animation:kb 5s ease-out both}
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-  /* ---- the journal desk: each place's prints dealt onto a dot-grid page ---- */
-  .mcollage{position:relative;isolation:isolate;height:300px;overflow:hidden;container-type:size;
-    background:radial-gradient(circle,var(--line2) 1px,transparent 1.4px) 0 0/17px 17px,
-               linear-gradient(180deg,var(--acc-tint),transparent 75%);
-    border-bottom:1px solid var(--line2)}
+  /* ---- the photo collage: the first photo large, the rest stacked beside it ---- */
+  .mcollage{display:grid;gap:3px;grid-template-columns:1.6fr 1fr;height:300px}
   .mcollage:empty{display:none}
-  .mword{position:absolute;z-index:0;left:16px;bottom:6px;line-height:1;white-space:nowrap;
-    font-family:'Caveat','Bradley Hand',cursive;font-weight:600;font-size:clamp(30px,9cqw,44px);
-    color:var(--faint);opacity:.5;pointer-events:none;user-select:none}
-  .mtile{position:absolute;z-index:1;border:0;padding:0;margin:0;background:none;font:inherit;cursor:pointer;
-    left:var(--hl);top:var(--ht);width:var(--hw);aspect-ratio:var(--ar,1.333);
-    animation:mdeal .55s cubic-bezier(.2,.9,.3,1.1) backwards;
-    transition:left .45s cubic-bezier(.3,1,.4,1),top .45s cubic-bezier(.3,1,.4,1),
-               width .45s cubic-bezier(.3,1,.4,1),transform .45s cubic-bezier(.3,1,.4,1),
-               opacity .3s ease,filter .3s ease}
-  @keyframes mdeal{from{opacity:0;transform:translateY(16px) scale(.94)}}
-  .mcollage[data-n="1"] .mtile{cursor:default}
-  .mtile:hover,.mtile:focus-visible,.mtile.mon{z-index:6}
-  .mtile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
-  .mtile.mon{left:50%;top:50%;width:min(86cqw,calc((100cqh - 26px)*var(--ar,1.333)));transform:translate(-50%,-50%)}
-  .mcollage.has-on .mtile:not(.mon){opacity:.55;filter:saturate(.75)}
-  .mprint{position:absolute;inset:0;background:var(--panel);border:1px solid var(--line2);border-radius:3px;
-    padding:4% 4% 7.5%;box-shadow:0 8px 22px rgba(22,32,29,.2);transform:rotate(var(--r,0deg));
-    transition:transform .4s cubic-bezier(.3,1.2,.4,1),box-shadow .4s ease}
-  .mtile.mon .mprint{transform:rotate(0deg);box-shadow:0 22px 50px rgba(22,32,29,.35)}
-  @media (hover:hover) and (pointer:fine){
-    button.mtile:not(.mon):hover .mprint{transform:rotate(var(--r,0deg)) translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(22,32,29,.3)}
-  }
-  button.mtile:not(.mon):focus-visible .mprint{transform:rotate(var(--r,0deg)) translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(22,32,29,.3)}
-  .mtape{position:absolute;z-index:2;top:-7px;left:50%;width:46px;height:15px;border-radius:2px;
-    transform:translateX(-50%) rotate(-4deg);background:var(--acc-tint);border:1px solid var(--line2);
-    transition:opacity .2s ease}
-  .mtile:nth-child(odd) .mtape{transform:translateX(-50%) rotate(3deg)}
-  .mtile.mon .mtape{opacity:0}
-  .mwin{width:100%;height:100%;overflow:hidden;border-radius:2px;background:var(--acc-tint)}
-  .mwin img{width:100%;height:100%;object-fit:cover;display:block}
-  .modal.open .mwin img{animation:mbreathe 9s ease-in-out infinite alternate}
-  .modal.open .mtile:nth-child(even) .mwin img{animation-duration:12.5s}
-  .modal.open .mtile.mon .mwin img{animation-play-state:paused}
-  @keyframes mbreathe{from{transform:scale(1)}to{transform:scale(1.045) translate(.8%,-.8%)}}
-  .mcap{position:absolute;z-index:7;left:50%;bottom:10px;transform:translateX(-50%);max-width:86%;
-    padding:3px 14px 5px;border-radius:999px;background:var(--veil);border:1px solid var(--line2);
-    font-family:'Caveat','Bradley Hand',cursive;font-weight:600;font-size:17px;color:var(--ink);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;
-    transition:opacity .3s ease .2s}
-  .mcap:empty{display:none}
-  .mcollage.has-on .mcap{opacity:1}
+  .mcollage[data-n="1"]{grid-template-columns:1fr}
+  .mcollage[data-n="3"]{grid-template-rows:1fr 1fr}
+  .mcollage[data-n="4"]{grid-template-rows:1fr 1fr 1fr}
+  .mtile{position:relative;border:0;padding:0;margin:0;overflow:hidden;background:var(--acc-tint);cursor:pointer;display:block;
+    animation:mrise .34s ease backwards}
+  .mtile:nth-child(2){animation-delay:.05s}
+  .mtile:nth-child(3){animation-delay:.1s}
+  .mtile:nth-child(4){animation-delay:.15s}
+  @keyframes mrise{from{opacity:0;transform:translateY(10px)}}
+  .mtile.feat{grid-column:1;grid-row:1/-1;cursor:default}
+  .mtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .mtile:not(.feat):hover img{transform:scale(1.06)}
+  .mtile:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;z-index:2}
+  .modal.open .mtile.feat img{animation:kb 5s ease-out both}
+  .mcollage.justswap .mtile{animation:none}
+  .mcollage.justswap .mtile.feat img{animation:mzoom .45s cubic-bezier(.3,1,.4,1) both}
+  @keyframes mzoom{from{opacity:0;transform:scale(1.07)}}
   @media (max-width:560px){.mcollage{height:250px}}
   .modal-x{position:absolute;z-index:3;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;
     background:var(--veil);color:var(--ink);font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit}
@@ -388,7 +361,7 @@
   /* one photo per stop, in a small card that points at its dot (whole photo, never cropped) */
   .story-photos{display:none}
   .story.on .story-photos{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
-  .pcard{position:absolute;left:0;top:0;margin:0;padding:6px 6px 0;border-radius:12px;background:var(--panel);
+  .pcard{position:absolute;left:0;top:0;z-index:2;margin:0;padding:6px 6px 0;border-radius:12px;background:var(--panel);
     border:1px solid var(--line);box-shadow:0 2px 6px rgba(22,32,29,.06),0 18px 44px rgba(22,32,29,.17);
     opacity:0;visibility:hidden;transform-origin:var(--px,50%) 100%;will-change:opacity,transform}
   .pcard.below{transform-origin:var(--px,50%) 0}
@@ -402,6 +375,12 @@
     background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
   .pcard.below::after{bottom:auto;top:-6px;transform:rotate(225deg)}
   html[data-theme="dark"] .pcard{box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  /* the stop's other photos, scattered loosely around the dot */
+  .pmini{position:absolute;left:0;top:0;z-index:1;margin:0;padding:5px;border-radius:10px;background:var(--panel);
+    border:1px solid var(--line);box-shadow:0 2px 6px rgba(22,32,29,.06),0 14px 34px rgba(22,32,29,.15);
+    opacity:0;visibility:hidden;will-change:opacity,transform}
+  .pmini img{display:block;border-radius:6px;background:var(--acc-tint)}
+  html[data-theme="dark"] .pmini{box-shadow:0 14px 34px rgba(0,0,0,.45)}
   html.js .story.on .loc .pt{transition:transform .55s cubic-bezier(.3,1.6,.4,1) var(--d,0s),r .25s ease,opacity .45s ease}
   .story.on .loc.future .pt{opacity:.28}
   .story.on .loc.future .halo{visibility:hidden}
@@ -473,7 +452,7 @@
     html.js .arc{opacity:.55!important}
     .story.on .loc.future .pt{opacity:1!important}
     #route{mask:none!important}
-    .mode,.grain,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.modal{display:none!important}
+    .mode,.grain,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.pmini,.modal{display:none!important}
     .story{height:auto!important}
     .story.on .story-stage{position:static}
   }
@@ -796,6 +775,11 @@
   "para": "In 2025 I joined the Jiang Lab's expedition to the Tengger Desert, sampling soils to see how pioneer microbes start turning sand into soil.",
   "photos": [
    {
+    "src": "photos/alxa-soil.jpg",
+    "ar": 0.75,
+    "alt": "Measuring the desert soil surface"
+   },
+   {
     "src": "photos/alxa-dune.jpg",
     "ar": 0.75,
     "alt": "On a dune in the Tengger Desert",
@@ -804,11 +788,6 @@
    {
     "src": "photos/alxa-steppe.jpg",
     "alt": "Shrubs reclaiming the dunes"
-   },
-   {
-    "src": "photos/alxa-soil.jpg",
-    "ar": 0.75,
-    "alt": "Measuring the desert soil surface"
    },
    {
     "src": "photos/alxa-hike.jpg",
@@ -876,85 +855,49 @@
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, lastOrigin = null;
   const mcollage = document.getElementById('mcollage');
-  // The journal desk: a place's prints are dealt onto a dot-grid page, taped
-  // and tilted. Slots are [left %, top %, width %, tilt deg]; the width is for
-  // a 4:3 print and gets rescaled so every print covers a similar area.
-  const MSLOTS = {
-    1: [[16,10,62,-1.6]],
-    2: [[5,8,50,-2.2],[52,14,40,2.4]],
-    3: [[4,8,46,-2.4],[49,4,40,1.8],[30,42,42,-1]],
-    4: [[3,5,42,-2.6],[47,3,38,2],[57,38,38,-1.4],[16,44,38,1.6]]
-  };
   const src800 = u => u.replace(/\.jpg$/, '-800.jpg');
-  function settle(){
-    mcollage.querySelectorAll('.mon').forEach(t => { t.classList.remove('mon'); t.setAttribute('aria-pressed','false'); });
-    mcollage.classList.remove('has-on');
-  }
-  mcollage.addEventListener('click', settle); // tap the bare desk to set a print back down
-  function liftPrint(t){
-    const was = t.classList.contains('mon');
-    settle();
-    if (was) return;
-    t.style.animation = 'none'; // a click mid-deal must not freeze the lift
-    t.classList.add('mon'); t.setAttribute('aria-pressed','true');
-    mcollage.classList.add('has-on');
-    const cap = mcollage.querySelector('.mcap');
-    if (cap) cap.textContent = t.querySelector('img').alt || '';
-  }
-  function renderDesk(L){
-    const ph = (L.photos || []).slice(0, 4), n = ph.length;
+  let viewOrder = [];
+  function renderCollage(L, swapped){
+    const ph = L.photos || [];
     mcollage.innerHTML = '';
-    mcollage.dataset.n = n;
+    mcollage.dataset.n = Math.min(ph.length, 4);
+    mcollage.classList.toggle('justswap', !!swapped);
     mcollage.setAttribute('role', 'group');
     mcollage.setAttribute('aria-label', 'Photos: ' + L.place);
-    const word = document.createElement('span');
-    word.className = 'mword'; word.textContent = L.place.split(',')[0];
-    word.setAttribute('aria-hidden', 'true');
-    mcollage.appendChild(word);
-    const W = mcollage.clientWidth || 476, H = mcollage.clientHeight || 300;
-    (MSLOTS[n] || MSLOTS[4]).forEach((sl, k) => {
-      const pt = ph[k], t = document.createElement(n === 1 ? 'div' : 'button');
-      const ar = +pt.ar || 4/3;
-      let w = sl[2] * Math.sqrt(ar / (4/3));          // similar surface per print
-      const maxH = H * (0.97 - sl[1]/100) - 8;        // keep it on the page
-      w = Math.min(w, maxH * ar / W * 100, 96 - sl[0]);
-      t.className = 'mtile';
-      t.style.setProperty('--hl', sl[0] + '%');
-      t.style.setProperty('--ht', sl[1] + '%');
-      t.style.setProperty('--hw', w.toFixed(2) + '%');
-      t.style.setProperty('--ar', ar);
-      t.style.setProperty('--r', sl[3] + 'deg');
-      t.style.animationDelay = (k * .07) + 's';
-      const pr = document.createElement('div'); pr.className = 'mprint';
-      if (n > 1) { const tape = document.createElement('i'); tape.className = 'mtape'; pr.appendChild(tape); }
-      const win = document.createElement('div'); win.className = 'mwin';
+    viewOrder.slice(0, 4).forEach((pi, k) => {
+      const pt = ph[pi];
+      const t = document.createElement(k === 0 ? 'div' : 'button');
+      t.className = 'mtile' + (k === 0 ? ' feat' : '');
       const im = document.createElement('img');
       im.src = pt.src; im.alt = pt.alt || ''; im.decoding = 'async'; im.draggable = false;
       im.srcset = src800(pt.src) + ' 800w, ' + pt.src + ' 1400w';
-      im.sizes = '(max-width:560px) 86vw, 460px';
+      im.sizes = k === 0 ? '(max-width:560px) 86vw, 320px' : '(max-width:560px) 30vw, 160px';
       im.onerror = () => { im.onerror = null; im.removeAttribute('srcset'); im.src = pt.src; };
-      im.style.animationDelay = (-k * 2.6) + 's';
       if (pt.pos) im.style.objectPosition = pt.pos;
-      win.appendChild(im); pr.appendChild(win); t.appendChild(pr);
-      if (n > 1) {
+      t.appendChild(im);
+      if (k !== 0) {
         t.type = 'button';
-        t.setAttribute('aria-pressed', 'false');
-        t.setAttribute('aria-label', 'View larger: ' + (pt.alt || 'photo ' + (k + 1)));
-        t.addEventListener('click', e => { e.stopPropagation(); liftPrint(t); });
+        t.setAttribute('aria-label', 'Show large: ' + (pt.alt || 'photo'));
+        t.addEventListener('click', e => {
+          e.stopPropagation();
+          viewOrder = [pi].concat(viewOrder.filter(x => x !== pi));
+          renderCollage(L, true);
+        });
       }
       mcollage.appendChild(t);
     });
-    const cap = document.createElement('span');
-    cap.className = 'mcap'; cap.setAttribute('aria-hidden', 'true');
-    mcollage.appendChild(cap);
+    if (swapped) {
+      const b = mcollage.querySelector('button');
+      if (b) b.focus({preventScroll: true});
+    }
   }
   function fillModal(i){
     const L = LOCS[i]; cur = i;
     const ph = L.photos || [];
-    mcollage.classList.remove('has-on');
     if (ph.length) {
+      viewOrder = ph.map((_, k) => k);
       mimg.style.display = 'none';
-      renderDesk(L);
+      renderCollage(L);
     } else {
       mcollage.innerHTML = ''; mcollage.removeAttribute('data-n');
       mimg.style.display = '';
@@ -1021,17 +964,10 @@
   document.getElementById('mclose').addEventListener('click', closeModal);
   document.getElementById('mprev').addEventListener('click', () => step(-1));
   document.getElementById('mnext').addEventListener('click', () => step(1));
-  let mrsz; // the desk bakes pixel clamps at render time, so a real resize re-deals it
-  addEventListener('resize', () => {
-    if (!modal.classList.contains('open') || !(LOCS[cur].photos || []).length) return;
-    clearTimeout(mrsz);
-    mrsz = setTimeout(() => { settle(); renderDesk(LOCS[cur]); }, 150);
-  });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      if (modal.classList.contains('open')) {
-        if (mcollage.classList.contains('has-on')) settle(); else closeModal();
-      } else {
+      if (modal.classList.contains('open')) closeModal();
+      else {
         hide(); // the map tip
         document.documentElement.classList.add('tipesc'); // word tips (WCAG 1.4.13)
       }
@@ -1225,7 +1161,20 @@
       b.textContent = again ? 'Back to ' + L.place.split(',')[0] : L.place;
       s.textContent = again ? (P.alt || '') : ((L.lines || [])[0] || '');
       cap.append(b, s); fig.append(im, cap); layer.appendChild(fig);
-      cards[k] = {fig, im, a: -1};
+      // the stop's other photos pop up around the dot, loose on the page
+      const minis = ph.filter((_, j) => j !== visitNo[k] % ph.length).slice(0, 3).map(pt => {
+        const el = document.createElement('figure');
+        el.className = 'pmini';
+        const mim = document.createElement('img');
+        mim.alt = ''; mim.decoding = 'async';
+        mim.srcset = pt.src.replace(/\.jpg$/, '-800.jpg') + ' 800w, ' + pt.src + ' 1400w';
+        mim.sizes = '(max-width:720px) 30vw, 180px';
+        mim.onerror = () => { mim.onerror = null; mim.removeAttribute('srcset'); mim.src = pt.src; };
+        mim.src = pt.src;
+        el.appendChild(mim); layer.appendChild(el);
+        return {el, im: mim, ar: +pt.ar || 4 / 3, a: -1, rot: 0};
+      });
+      cards[k] = {fig, im, a: -1, minis};
       im.addEventListener('load', () => placeCard(k), {once: true});
       im.src = P.src;
       placeCard(k);
@@ -1255,17 +1204,46 @@
       c.fig.style.top = Math.round(below ? dot.y + GAP : dot.y - GAP - ch) + 'px';
       c.fig.style.setProperty('--px', Math.round(clamp(dot.x - left, 16, cw - 16)) + 'px');
       c.fig.classList.toggle('below', below);
+      // scatter the minis around the dot, on the free side of the card
+      const mh0 = narrow ? 96 : 132;
+      const spots = below
+        ? [[-1, -.9, -3], [1, -.75, 2.5], [-.45, -1.6, -1.5]]
+        : [[-1, .12, -3], [1, .3, 2.5], [.5, 1.05, -1.5]];
+      const sH = stageH || H;
+      c.minis.forEach((m, j) => {
+        const sp = spots[j] || spots[2];
+        const mh = Math.round(mh0 * (j === 1 ? .86 : j === 2 ? .94 : 1));
+        const mw = Math.round(mh * m.ar);
+        const mx = clamp(dot.x + sp[0] * (mw * .5 + (narrow ? 34 : 56)) - mw / 2, 6 - stageLeft, W - 6 - stageLeft - mw - 10);
+        const my = clamp(dot.y + sp[1] * (mh * .62 + (narrow ? 30 : 44)) - mh / 2, 8, Math.max(mh, sH - mh - 18));
+        m.el.style.width = (mw + 10) + 'px';
+        m.im.style.width = mw + 'px'; m.im.style.height = mh + 'px';
+        m.el.style.left = Math.round(mx) + 'px';
+        m.el.style.top = Math.round(my) + 'px';
+        m.rot = sp[2];
+      });
     }
     function paintCards(U){
       for (let k = 0; k < N; k++) {
         // fades in as the line arrives, holds while you're at the stop, fades as the line moves on
         const a = clamp((U - (sAt(k) - .02)) / .04) * clamp((eAt(k) + .035 - U) / .035);
         const c = a > 0 ? cardFor(k) : cards[k];
-        if (!c || Math.abs(c.a - a) < .002) continue;
-        c.a = a;
-        c.fig.style.opacity = a.toFixed(3);
-        c.fig.style.visibility = a > 0 ? 'visible' : 'hidden';
-        c.fig.style.transform = 'translateY(' + ((1 - a) * (c.fig.classList.contains('below') ? -8 : 8)).toFixed(1) + 'px) scale(' + (.96 + .04 * a).toFixed(3) + ')';
+        if (!c) continue;
+        if (Math.abs(c.a - a) >= .002) {
+          c.a = a;
+          c.fig.style.opacity = a.toFixed(3);
+          c.fig.style.visibility = a > 0 ? 'visible' : 'hidden';
+          c.fig.style.transform = 'translateY(' + ((1 - a) * (c.fig.classList.contains('below') ? -8 : 8)).toFixed(1) + 'px) scale(' + (.96 + .04 * a).toFixed(3) + ')';
+        }
+        for (let j = 0; j < c.minis.length; j++) {           // each mini pops a beat later
+          const m = c.minis[j];
+          const aj = clamp((U - (sAt(k) - .02) - (j + 1) * .012) / .035) * clamp((eAt(k) + .035 - U) / .035);
+          if (Math.abs(m.a - aj) < .002) continue;
+          m.a = aj;
+          m.el.style.opacity = aj.toFixed(3);
+          m.el.style.visibility = aj > 0 ? 'visible' : 'hidden';
+          m.el.style.transform = 'translateY(' + ((1 - aj) * 14).toFixed(1) + 'px) rotate(' + m.rot + 'deg) scale(' + (.88 + .12 * aj).toFixed(3) + ')';
+        }
       }
     }
 
