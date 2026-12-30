@@ -6,7 +6,7 @@
 <title>Jacob H. Friedman</title>
 <meta name="description" content="Jacob Friedman is a Harvard junior from New Smyrna Beach, FL, exploring how a changing environment shapes living systems.">
 <meta name="theme-color" content="#FBF8F2">
-<script>(function(){var t='light';try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}try{t=localStorage.getItem('theme')||t}catch(e){}try{document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#121A17');}}catch(e){}})();</script>
+<script>(function(){var t='light';try{t=localStorage.getItem('theme')||t}catch(e){}try{document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#121A17');}}catch(e){}})();</script>
 <link rel="canonical" href="https://jacobhf.com/">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="Jacob H. Friedman">
@@ -252,6 +252,18 @@
   .sec-body p.gallery-note{margin-top:18px;font-size:14px}
   .sec-body p.gallery-note+p.gallery-note{margin-top:10px}
 
+  /* ---- kitchen experiments: same grid language as the gallery, square plates ---- */
+  .sec-body p.dishes-note{margin:0 0 14px;font-size:14px}
+  .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .dishes figure{margin:0}
+  .dishes img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--acc-tint)}
+  .dishes figure.noimg::before{content:"Photo to come";aspect-ratio:1/1;border:1.5px dashed var(--line);border-radius:12px;
+    background:var(--acc-tint);display:grid;place-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .dishes figcaption{margin-top:6px}
+  .dishes figcaption b{display:block;font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+  .dishes figcaption span{display:block;margin-top:1px;font-size:12px;color:var(--faint);line-height:1.4}
+  .dishes figcaption span:empty{display:none}
+
   /* ---- pop-up ---- */
   .modal{position:fixed;inset:0;z-index:100;background:rgba(22,32,29,.45);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
@@ -422,6 +434,7 @@
     .portrait{order:-1;width:176px}
     .place-chips{display:flex}
     .gallery{grid-template-columns:repeat(2,1fr)}
+    .dishes{grid-template-columns:repeat(2,1fr)}
 
     .sec{grid-template-columns:1fr;gap:12px;margin-top:54px;padding-top:24px}
     .sec-head{flex-wrap:wrap}
@@ -447,6 +460,7 @@
       --wash1:rgba(14,124,107,.12); --wash2:rgba(201,131,63,.12);
       color-scheme:light;
     }
+    html[data-theme="dark"] .word.sunset{color:#C8553D;border-bottom-color:rgba(200,85,61,.55)}
     html.js .reveal{opacity:1!important;transform:none!important}
     html.js .loc .pt,html.js .loc .halo{transform:none!important}
     html.js .arc{opacity:.55!important}
@@ -619,6 +633,20 @@
       </div>
       <p class="gallery-note">A photo never quite does justice to the feeling of a moment, but I love trying to catch it anyway, for fun and to reminisce.</p>
       <p class="gallery-note">My photo “Reflection of Life at Niushoushan” won Best of Category in Architecture at the 2025 Fairbank Center Photography Contest, and my photos have run in <a href="https://news.harvard.edu/gazette/story/2026/02/funding-innovative-approaches-to-belonging/" target="_blank" rel="noopener">The Harvard Gazette</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="kitchen">
+    <h2 class="label">Kitchen experiments</h2>
+    <div class="sec-body">
+      <p class="dishes-note">Things I've cooked recently.</p>
+      <!-- Add dishes in editor.html (card 07 · Kitchen experiments): a name, one line about it, and an
+           optional photo file from the photos folder. A dish without a photo shows the dashed card. -->
+      <div class="dishes"><!-- ED:kitchen -->
+        <figure class="noimg"><figcaption><b>Dish one</b><span></span></figcaption></figure>
+        <figure class="noimg"><figcaption><b>Dish two</b><span></span></figcaption></figure>
+        <figure class="noimg"><figcaption><b>Dish three</b><span></span></figcaption></figure>
+      <!-- /ED:kitchen --></div>
     </div>
   </section>
 
@@ -1060,7 +1088,7 @@
     pol.addEventListener('mouseleave', () => { pol.style.transform = ''; });
   }
 
-  // dark mode toggle (remembers the choice; first visit follows the device)
+  // dark mode toggle (light by default; a visitor's choice is remembered)
   const modeBtn = document.getElementById('modebtn');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t){
