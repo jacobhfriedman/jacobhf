@@ -268,11 +268,16 @@
   .dishes figcaption span:empty{display:none}
 
   /* ---- pop-up ---- */
+  /* while a pop-up is open the page behind must not scroll NOR reflow: the gutter keeps
+     the scrollbar's space, and body gets overflow:hidden so it cannot sprout its own bar */
+  html.mlock{overflow:hidden;scrollbar-gutter:stable}
+  html.mlock body{overflow:hidden}
   .modal{position:fixed;inset:0;z-index:100;background:rgba(22,32,29,.45);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     display:grid;place-items:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .25s ease}
   .modal.open{opacity:1;pointer-events:auto}
   .modal-card{position:relative;background:var(--panel);border-radius:18px;max-width:520px;width:100%;
+    display:flex;flex-direction:column;max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);
     overflow:hidden;box-shadow:0 30px 80px rgba(22,32,29,.35);opacity:0;transform:translateY(14px) scale(.98);
     transition:transform .38s cubic-bezier(.26,1.1,.4,1),opacity .22s ease;will-change:transform}
   .modal.open .modal-card{transform:none;opacity:1}
@@ -284,11 +289,11 @@
     .modal-card{transition:opacity .25s ease}
     .swap-r .modal-body,.swap-l .modal-body{animation:none}
   }
-  .modal-img{aspect-ratio:16/9;background-size:cover;background-position:center}
+  .modal-img{flex:0 1 auto;min-height:120px;aspect-ratio:16/9;background-size:cover;background-position:center}
   .modal.open .modal-img{animation:kb 5s ease-out both}
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
   /* ---- the photo collage: the first photo large, the rest stacked beside it ---- */
-  .mcollage{display:grid;gap:3px;grid-template-columns:1.6fr 1fr;height:300px}
+  .mcollage{flex:0 0 auto;display:grid;gap:3px;grid-template-columns:1.6fr 1fr;height:300px}
   .mcollage:empty{display:none}
   .mcollage[data-n="1"]{grid-template-columns:1fr}
   .mcollage[data-n="3"]{grid-template-rows:1fr 1fr}
@@ -307,14 +312,30 @@
   .mcollage.justswap .mtile{animation:none}
   .mcollage.justswap .mtile.feat img{animation:mzoom .45s cubic-bezier(.3,1,.4,1) both}
   @keyframes mzoom{from{opacity:0;transform:scale(1.07)}}
-  @media (max-width:560px){.mcollage{height:250px}}
+  @media (max-width:560px){.mcollage{height:250px}.modal{padding:14px}}
+  @media (max-height:640px){.mcollage{height:230px}}
+  @media (max-height:520px){.mcollage{height:180px}}
+  @media (max-height:420px){.mcollage{height:120px}}
   .modal-x{position:absolute;z-index:3;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;
     background:var(--veil);color:var(--ink);font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit}
-  .modal-body{padding:22px 26px 28px}
+  .modal-body{padding:22px 26px 12px;flex:1 1 auto;min-height:0;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+  /* old WebKit ignores the two standard properties above and would use the page-level
+     scrollbar rules (page-background track) inside the card: scope a quiet one instead */
+  .modal-body::-webkit-scrollbar{width:8px}
+  .modal-body::-webkit-scrollbar-track{background:transparent}
+  .modal-body::-webkit-scrollbar-thumb{background:var(--faint);border:none;border-radius:4px}
+  .modal-body:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  /* a soft fade pinned to the bottom edge while there is more text below */
+  .modal-body::after{content:"";display:block;position:sticky;bottom:0;height:34px;margin-top:-34px;
+    background:linear-gradient(to bottom,transparent,var(--panel));opacity:0;transition:opacity .25s ease;pointer-events:none}
+  .modal-body.more::after{opacity:1}
   .modal-body .place{font-weight:600;font-size:19px;letter-spacing:-.01em}
   .modal-body .sub{margin-top:4px;font-size:13px;color:var(--faint)}
   .modal-body p{margin-top:12px;font-size:15px;color:var(--dim)}
-  .mnav{margin-top:20px;display:flex;align-items:center;gap:14px}
+  .mnav{padding:12px 26px 20px;flex:0 0 auto;display:flex;align-items:center;gap:14px;
+    border-top:1px solid transparent;transition:border-color .25s ease}
+  .modal-body.scrolly~.mnav{border-top-color:var(--line)}
   .mnav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
     color:var(--ink);cursor:pointer;font-family:inherit;font-size:15px;line-height:1;
     transition:border-color .2s ease,color .2s ease,transform .2s ease}
@@ -469,6 +490,8 @@
     .story.on .loc.future .pt{opacity:1!important}
     #route{mask:none!important}
     .mode,.grain,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.pmini,.modal{display:none!important}
+    html.mlock{overflow:visible!important;scrollbar-gutter:auto!important;padding-right:0!important}
+    html.mlock body{overflow-y:visible!important}
     .story{height:auto!important}
     .story.on .story-stage{position:static}
   }
@@ -689,15 +712,15 @@
     <button class="modal-x" id="mclose" aria-label="Close">✕</button>
     <div class="modal-img" id="mimg"></div>
     <div class="mcollage" id="mcollage"></div>
-    <div class="modal-body">
+    <div class="modal-body" role="region" aria-label="Place description">
       <div class="place" id="mtitle" aria-live="polite"></div>
       <div class="sub" id="msub"></div>
       <p id="mpara"></p>
-      <div class="mnav">
-        <button id="mprev" aria-label="Previous place">←</button>
-        <span class="mstep" id="mstep"></span>
-        <button id="mnext" aria-label="Next place">→</button>
-      </div>
+    </div>
+    <div class="mnav">
+      <button id="mprev" aria-label="Previous place">←</button>
+      <span class="mstep" id="mstep"></span>
+      <button id="mnext" aria-label="Next place">→</button>
     </div>
   </div>
 </div>
@@ -889,6 +912,7 @@
         mpara = document.getElementById('mpara'), mstep = document.getElementById('mstep');
   const ORDER = LOCS.map((_, i) => i); // story order = the order of the data block
   const mcard = modal.querySelector('.modal-card');
+  const mbody = modal.querySelector('.modal-body');
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, lastOrigin = null;
   const mcollage = document.getElementById('mcollage');
@@ -945,7 +969,25 @@
     msub.innerHTML = L.lines.join('<br>');
     mpara.innerHTML = L.para;
     mstep.textContent = (ORDER.indexOf(i) + 1) + ' / ' + LOCS.length;
+    mbody.scrollTop = 0;
+    scrollHint();
   }
+  function scrollHint(){
+    const can = mbody.scrollHeight > mbody.clientHeight + 1;
+    mbody.classList.toggle('scrolly', can);
+    mbody.classList.toggle('more', can && mbody.scrollTop + mbody.clientHeight < mbody.scrollHeight - 12);
+    mbody.tabIndex = can ? 0 : -1;
+  }
+  mbody.addEventListener('scroll', scrollHint, {passive: true});
+  addEventListener('resize', scrollHint);
+  // a wheel anywhere on the card (photos, title, nav) scrolls the description;
+  // ctrl+wheel is the browser's pinch/zoom gesture and must pass through untouched
+  mcard.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.target.closest('.modal-body')) return;
+    mbody.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 :
+                       e.deltaMode === 2 ? e.deltaY * mbody.clientHeight : e.deltaY;
+    e.preventDefault();
+  }, {passive: false});
   function originTransform(){
     const r = mcard.getBoundingClientRect();
     const dx = lastOrigin.x - (r.left + r.width/2), dy = lastOrigin.y - (r.top + r.height/2);
@@ -967,6 +1009,12 @@
     // a true dialog: the page behind it leaves the tab order while it is open
     inerted = [...document.body.children].filter(el => el !== modal && el.tagName !== 'SCRIPT' && !el.inert);
     inerted.forEach(el => { el.inert = true; });
+    // freeze the page behind: a wheel or swipe now reads the description, not the story
+    const sbw = innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add('mlock');
+    // scrollbar-gutter keeps the page from reflowing; where it is unsupported, pad instead
+    if (sbw > 0 && !(window.CSS && CSS.supports('scrollbar-gutter: stable')))
+      document.documentElement.style.paddingRight = sbw + 'px';
     modal.classList.add('open'); modal.inert = false;
     if (!lastFocus) lastFocus = document.activeElement;
     document.getElementById('mclose').focus({preventScroll:true});
@@ -974,6 +1022,7 @@
       void mcard.offsetWidth;
       mcard.style.transition = ''; mcard.style.transform = ''; mcard.style.opacity = '';
     }
+    scrollHint(); // re-measure once the lock is on, in case hiding the scrollbar reflowed the text
   }
   function closeModal(){
     // shrink back toward where the launching dot is NOW (it may have scrolled)
@@ -990,6 +1039,9 @@
     lastOrigin = null; lastOriginEl = null;
     inerted.forEach(el => { el.inert = false; }); inerted = [];
     modal.classList.remove('open'); modal.inert = true;
+    document.documentElement.classList.remove('mlock');
+    document.documentElement.style.paddingRight = '';
+    dispatchEvent(new Event('resize'));
     if (lastFocus) { if (lastFocus.isConnected) lastFocus.focus({preventScroll:true}); lastFocus = null; }
   }
   function step(d){
@@ -1012,6 +1064,12 @@
     else if (modal.classList.contains('open')) {
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement !== mbody
+               && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+        const d = Math.min(150, Math.max(60, mbody.clientHeight - 24));
+        mbody.scrollBy({top: e.key === 'ArrowDown' ? d : -d, behavior: noMotion ? 'auto' : 'smooth'});
+        e.preventDefault();
+      }
     }
   });
   ['pointermove','focusin'].forEach(ev => addEventListener(ev, () => document.documentElement.classList.remove('tipesc')));
