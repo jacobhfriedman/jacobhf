@@ -313,6 +313,7 @@
   .mcollage.justswap .mtile.feat img{animation:mzoom .45s cubic-bezier(.3,1,.4,1) both}
   @keyframes mzoom{from{opacity:0;transform:scale(1.07)}}
   @media (max-width:560px){.mcollage{height:250px}.modal{padding:14px}}
+  @media (max-height:820px){.mcollage{height:250px}}
   @media (max-height:640px){.mcollage{height:230px}}
   @media (max-height:520px){.mcollage{height:180px}}
   @media (max-height:420px){.mcollage{height:120px}}
@@ -327,7 +328,7 @@
   .modal-body::-webkit-scrollbar-thumb{background:var(--faint);border:none;border-radius:4px}
   .modal-body:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
   /* a soft fade pinned to the bottom edge while there is more text below */
-  .modal-body::after{content:"";display:block;position:sticky;bottom:0;height:34px;margin-top:-34px;
+  .modal-body::after{content:"";display:block;position:sticky;bottom:0;height:26px;margin-top:-26px;
     background:linear-gradient(to bottom,transparent,var(--panel));opacity:0;transition:opacity .25s ease;pointer-events:none}
   .modal-body.more::after{opacity:1}
   .modal-body .place{font-weight:600;font-size:19px;letter-spacing:-.01em}
@@ -674,9 +675,14 @@
       <!-- Add dishes in editor.html (card 07 · Kitchen experiments): a name, one line about it, and an
            optional photo file from the photos folder. A dish without a photo shows the dashed card. -->
       <div class="dishes"><!-- ED:kitchen -->
-        <figure class="noimg"><figcaption><b>Dish one</b><span></span></figcaption></figure>
-        <figure class="noimg"><figcaption><b>Dish two</b><span></span></figcaption></figure>
-        <figure class="noimg"><figcaption><b>Dish three</b><span></span></figcaption></figure>
+        <figure><img src="photos/dish-buche.jpg" alt="Bûche de Noël" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Bûche de Noël</b><span>A chocolate yule log for Christmas, with sugared cranberries</span></figcaption></figure>
+        <figure><img src="photos/dish-fresh-pasta.jpg" alt="Fresh pasta" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Fresh pasta</b><span>Hand-rolled tagliatelle with tomato-basil sauce</span></figcaption></figure>
+        <figure><img src="photos/dish-basil-tofu.jpg" alt="Thai basil tofu" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Thai basil tofu</b><span>Stir-fried with mushrooms and cherry tomatoes over rice</span></figcaption></figure>
+        <figure><img src="photos/dish-brulee-flight.jpg" alt="Crème brûlée flight" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Crème brûlée flight</b><span>Four ways, plus strawberries in the leftover custard</span></figcaption></figure>
+        <figure><img src="photos/dish-mushroom-toast.jpg" alt="Mushrooms on toast" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Mushrooms on toast</b><span>Garlicky mushrooms and peppers with grilled bread</span></figcaption></figure>
+        <figure><img src="photos/dish-roast-veg.jpg" alt="Roasted vegetables" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Roasted vegetables</b><span>Parmesan-crusted zucchini with eggplant and peppers</span></figcaption></figure>
+        <figure><img src="photos/dish-braised-eggplant.jpg" alt="Braised eggplant" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Braised eggplant</b><span>Slow-braised with tomato, garlic, and basil</span></figcaption></figure>
+        <figure><img src="photos/dish-chocolate-cake.jpg" alt="Chocolate ganache cake" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Chocolate ganache cake</b><span>Cocoa-dusted, with shaved chocolate</span></figcaption></figure>
       <!-- /ED:kitchen --></div>
     </div>
   </section>
@@ -984,8 +990,9 @@
   // ctrl+wheel is the browser's pinch/zoom gesture and must pass through untouched
   mcard.addEventListener('wheel', e => {
     if (e.ctrlKey || e.target.closest('.modal-body')) return;
-    mbody.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 :
-                       e.deltaMode === 2 ? e.deltaY * mbody.clientHeight : e.deltaY;
+    const d = e.deltaMode === 1 ? e.deltaY * 16 :
+              e.deltaMode === 2 ? e.deltaY * mbody.clientHeight : e.deltaY;
+    mbody.scrollTop += Math.max(-mbody.clientHeight, Math.min(mbody.clientHeight, d));
     e.preventDefault();
   }, {passive: false});
   function originTransform(){
