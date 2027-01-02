@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /photos/portrait.jpg
 Disallow: /photos/
-Allow: /
 
 Sitemap: https://jacobhf.com/sitemap.xml

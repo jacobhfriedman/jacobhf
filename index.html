@@ -28,7 +28,7 @@
   "url": "https://jacobhf.com/",
   "image": "https://jacobhf.com/photos/portrait.jpg",
   "email": "mailto:jacobfriedman@college.harvard.edu",
-  "description": "Junior at Harvard College from New Smyrna Beach, Florida, working where environment meets human health: fission-yeast genetics at Harvard Medical School, desert-soil microbiology at Zhejiang University, and TB-vaccine readiness with the Stop TB Partnership in Geneva.",
+  "description": "Junior at Harvard College from New Smyrna Beach, Florida, working on environment and human health: fission-yeast genetics at Harvard Medical School, desert-soil microbiology at Zhejiang University, and TB-vaccine readiness with the Stop TB Partnership in Geneva.",
   "affiliation": {"@type": "CollegeOrUniversity", "name": "Harvard College", "url": "https://college.harvard.edu/"},
   "homeLocation": [
     {"@type": "Place", "name": "Cambridge, Massachusetts"},
@@ -38,8 +38,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/jacobhf/",
     "https://sustainable.harvard.edu/person/jacob-friedman/",
-    "https://dso.college.harvard.edu/people/jacob-friedman",
-    "https://hcf.fas.harvard.edu/our-impact/summer-2025-pipettes-pandas-and-a-pursuit-of-exploration-2/"
+    "https://dso.college.harvard.edu/people/jacob-friedman"
   ]
 }
 </script>
@@ -48,12 +47,9 @@
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebSite", "name": "Jacob H. Friedman", "alternateName": ["Jacob Friedman", "jacobhf.com"], "url": "https://jacobhf.com/"}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
@@ -61,8 +57,7 @@
     --ink:#16201D; --dim:#5E6E68; --faint:#66756E;
     --acc:#0E7C6B; --sand:#C9833F;
     --acc-soft:rgba(14,124,107,.3); --acc-tint:rgba(14,124,107,.10);
-    --acc-sel:rgba(14,124,107,.18); --acc-ring:rgba(14,124,107,.45);
-    --glow1:rgba(14,124,107,.14); --glow2:rgba(201,131,63,.11);
+    --acc-sel:rgba(14,124,107,.18);
     --veil:rgba(251,248,242,.92);
     --wash1:rgba(14,124,107,.12); --wash2:rgba(201,131,63,.12);
     --sans:'Space Grotesk',-apple-system,'Helvetica Neue',Arial,sans-serif;
@@ -73,8 +68,7 @@
     --ink:#E8EFEA; --dim:#A3B2AB; --faint:#8FA29A;
     --acc:#43BFA2; --sand:#DA9A58;
     --acc-soft:rgba(67,191,162,.38); --acc-tint:rgba(67,191,162,.13);
-    --acc-sel:rgba(67,191,162,.30); --acc-ring:rgba(67,191,162,.55);
-    --glow1:rgba(67,191,162,.10); --glow2:rgba(218,154,88,.08);
+    --acc-sel:rgba(67,191,162,.30);
     --veil:rgba(18,26,23,.92);
     --wash1:rgba(67,191,162,.10); --wash2:rgba(218,154,88,.07);
     color-scheme:dark;
@@ -92,10 +86,6 @@
   a:focus-visible,.loc:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
   ::selection{background:var(--acc-sel)}
   html{scrollbar-color:var(--faint) var(--bg);scrollbar-width:thin}
-  ::-webkit-scrollbar{width:11px}
-  ::-webkit-scrollbar-track{background:var(--bg)}
-  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;border:3px solid var(--bg)}
-  ::-webkit-scrollbar-thumb:hover{background:var(--faint)}
 
   /* background: one quiet, static gradient (teal from the top-left, warm sand toward the bottom-right) */
   .wash{position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -140,19 +130,15 @@
   .contact .sep{color:var(--faint);margin:0 10px}
   .contact .nb{white-space:nowrap}
 
-  .portrait{position:relative;width:232px;
-    transition:transform .3s ease;will-change:transform}
-  /* The portrait photo and caption can be changed with editor.html */
+  .portrait{position:relative;width:232px}
   .portrait .ph{aspect-ratio:1/1;border-radius:50%;overflow:hidden;position:relative;
     background:linear-gradient(165deg,#1C4A40,#3E8A72 60%,#7FBFA3);
     display:grid;place-items:center;border:4px solid var(--acc);
     box-shadow:0 18px 44px rgba(22,32,29,.13);
     transition:box-shadow .3s ease}
   .portrait:hover .ph{box-shadow:0 26px 60px rgba(22,32,29,.2)}
-  .ph .wave{width:72px;opacity:.6}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .pcap{font-family:'Caveat','Bradley Hand',cursive;font-size:21px;color:var(--dim);
-    text-align:center;padding:7px 0 9px}
+  .pcap{font-size:12px;color:var(--faint);text-align:center;padding:7px 0 9px}
   .pcap:empty{display:none}
 
   /* ---- about ---- */
@@ -203,8 +189,8 @@
   .press a:hover{color:var(--acc)}
   .press .psub{font-size:12px;color:var(--faint);white-space:nowrap}
   .press li::after{content:"↗";content:"↗" / "";position:absolute;right:6px;top:50%;transform:translateY(-50%);
-    font-size:13px;color:var(--faint);transition:transform .25s ease,color .25s ease}
-  .press li:hover::after{color:var(--acc);transform:translateY(-50%) translate(2px,-2px)}
+    font-size:13px;color:var(--faint);transition:color .25s ease}
+  .press li:hover::after{color:var(--acc)}
   .press .t{font-size:15px;font-weight:500;color:var(--ink);line-height:1.45}
   .press li.nolink::after{content:none}
   .sublab{margin:38px 0 2px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
@@ -224,10 +210,13 @@
   .loc{cursor:pointer;outline:none}
   .loc .hit{fill:transparent}
   .loc .pt{fill:var(--acc);transition:r .25s ease}
-  .loc .halo{fill:var(--acc);opacity:.18;animation:pulse 3s ease-out infinite}
+  .loc .halo{fill:var(--acc);opacity:.18}
   .loc.home .pt,.loc.home .halo{fill:var(--sand)}
   .loc:hover .pt,.loc:focus .pt{r:8.5}
   @keyframes pulse{0%{r:6}70%{r:18;opacity:0}100%{r:18;opacity:0}}
+  /* the halos ping a few times as the dots land, then rest; only attention pulses forever */
+  .mapwrap.play .loc .halo{animation:pulse 3s ease-out var(--d,0s) 3}
+  .mapwrap .loc:hover .halo,.mapwrap .loc:focus-visible .halo,.story.on .loc.now .halo{animation:pulse 2.4s ease-out infinite}
   .tip{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:10px 14px;box-shadow:0 12px 30px rgba(22,32,29,.14);font-size:13px;line-height:1.5;
     pointer-events:none;opacity:0;transform:translate(-50%,-112%) translateY(7px) scale(.97);
@@ -237,12 +226,8 @@
     border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
   .tip .place{font-weight:600}
   .tip .d{color:var(--dim)}
-  .map-hint{font-family:'Caveat','Bradley Hand','Comic Sans MS',cursive;font-size:23px;font-weight:500;
-    color:var(--dim);text-align:right;margin:0 6px -4px 0}
-  .map-hint svg{width:22px;height:22px;vertical-align:-6px;margin-left:4px;color:var(--dim)}
-  .coords{position:absolute;right:8px;bottom:4px;font-size:11px;letter-spacing:.08em;color:var(--faint);
-    font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s ease;pointer-events:none}
-  .coords.show{opacity:.8}
+  .map-hint{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+    color:var(--faint);text-align:right;margin:0 4px 2px 0}
 
   /* place buttons under the map (phones only, see media query) */
   .place-chips{display:none;flex-wrap:wrap;gap:8px;margin:10px 2px 4px}
@@ -256,22 +241,14 @@
   .gallery figure{margin:0}
   .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--acc-tint)}
   .gallery figcaption{margin-top:6px;font-size:12px;color:var(--faint)}
-  .gallery .slot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:12px;background:var(--acc-tint);
-    display:grid;place-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
   .sec-body p.gallery-note{margin-top:18px;font-size:14px}
   .sec-body p.gallery-note+p.gallery-note{margin-top:10px}
 
-  /* ---- kitchen experiments: same grid language as the gallery, square plates ---- */
+  /* ---- kitchen: same grid language as the gallery, square plates, no captions ---- */
   .sec-body p.dishes-note{margin:0 0 14px;font-size:14px}
   .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .dishes figure{margin:0}
   .dishes img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--acc-tint)}
-  .dishes figure.noimg::before{content:"Photo to come";aspect-ratio:1/1;border:1.5px dashed var(--line);border-radius:12px;
-    background:var(--acc-tint);display:grid;place-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
-  .dishes figcaption{margin-top:6px}
-  .dishes figcaption b{display:block;font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
-  .dishes figcaption span{display:block;margin-top:1px;font-size:12px;color:var(--faint);line-height:1.4}
-  .dishes figcaption span:empty{display:none}
 
   /* ---- pop-up ---- */
   /* while a pop-up is open the page behind must not scroll NOR reflow: the gutter keeps
@@ -327,8 +304,7 @@
     background:var(--veil);color:var(--ink);font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit}
   .modal-body{padding:22px 26px 12px;flex:1 1 auto;min-height:0;overflow-y:auto;
     overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
-  /* old WebKit ignores the two standard properties above and would use the page-level
-     scrollbar rules (page-background track) inside the card: scope a quiet one instead */
+  /* old WebKit ignores the two standard scrollbar properties above: scope a quiet one instead */
   .modal-body::-webkit-scrollbar{width:8px}
   .modal-body::-webkit-scrollbar-track{background:transparent}
   .modal-body::-webkit-scrollbar-thumb{background:var(--faint);border:none;border-radius:4px}
@@ -358,20 +334,16 @@
   footer.on .fwave path{animation:wdraw 1.3s ease .25s backwards}
   @keyframes wdraw{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
 
-  /* film grain */
   /* dark mode toggle */
   .mode{position:fixed;top:18px;right:18px;z-index:70;width:38px;height:38px;border-radius:50%;
     border:1px solid var(--line);background:var(--veil);color:var(--dim);cursor:pointer;
     display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    transition:color .2s ease,transform .2s ease,background-color .35s ease}
-  .mode:hover{color:var(--acc);transform:rotate(14deg)}
+    transition:color .2s ease,background-color .35s ease}
+  .mode:hover{color:var(--acc)}
   .mode:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   .mode svg{width:17px;height:17px;display:block}
   html[data-theme="dark"] .mode .i-moon{display:none}
   html:not([data-theme="dark"]) .mode .i-sun{display:none}
-
-  .grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 
   /* the pen that draws the route in the map story */
   .pen,.pen-glow{fill:var(--acc);opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -380,7 +352,7 @@
 
   /* gentle entrance */
   .fade{opacity:0;transform:translateY(16px);animation:in .9s ease forwards}
-  .f1{animation-delay:.05s}.f2{animation-delay:.15s}.f3{animation-delay:.3s}.f4{animation-delay:.45s}
+  .f2{animation-delay:.15s}.f3{animation-delay:.3s}
   @keyframes in{to{opacity:1;transform:none}}
 
   /* scroll-triggered reveals */
@@ -475,7 +447,6 @@
     .tip::after{display:none}
     .tip.show{transform:translateX(-50%)}
     .story.on .tip .d{display:none}
-    .coords{display:none}
     footer{padding:20px 22px 30px}
   }
   @media print{
@@ -484,8 +455,7 @@
       --ink:#16201D; --dim:#5E6E68; --faint:#66756E;
       --acc:#0E7C6B; --sand:#C9833F;
       --acc-soft:rgba(14,124,107,.3); --acc-tint:rgba(14,124,107,.10);
-      --acc-sel:rgba(14,124,107,.18); --acc-ring:rgba(14,124,107,.45);
-      --glow1:rgba(14,124,107,.14); --glow2:rgba(201,131,63,.11);
+      --acc-sel:rgba(14,124,107,.18);
       --veil:rgba(251,248,242,.92);
       --wash1:rgba(14,124,107,.12); --wash2:rgba(201,131,63,.12);
       color-scheme:light;
@@ -496,7 +466,7 @@
     html.js .arc{opacity:.55!important}
     .story.on .loc.future .pt{opacity:1!important}
     #route{mask:none!important}
-    .mode,.grain,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.pmini,.modal{display:none!important}
+    .mode,.dusk,.map-hint,.map-cta,.place-chips,.pcard,.pmini,.modal{display:none!important}
     html.mlock{overflow:visible!important;scrollbar-gutter:auto!important;padding-right:0!important}
     html.mlock body{overflow-y:visible!important}
     .story{height:auto!important}
@@ -513,7 +483,6 @@
 
 <div class="wash" aria-hidden="true"></div>
 <div class="dusk" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 
 <main>
   <div class="hero">
@@ -548,13 +517,13 @@
       <li>What role do transposable elements play in neuroinflammatory diseases?</li>
     </ul>
     <p>Outside the lab, you can find me sidequesting with friends, attempting to cook/bake, trying <a href="https://beliapp.co/app/jacobhf" target="_blank" rel="noopener">new eats</a>, taking long walks along the Charles River : ), volunteering with <a href="https://www.pbha.org/" target="_blank" rel="noopener">PBHA</a>, and learning languages.</p>
-    <p class="faves">A few favorites I've collected along the way: <span class="word" tabindex="0" lang="zh-Hans">记忆犹新<span class="word-tip" lang="en">a memory still fresh</span></span>, <span class="word" tabindex="0" lang="fr">flâner<span class="word-tip" lang="en">to wander with no destination</span></span>, and <span class="word" tabindex="0" lang="es">arrebol<span class="word-tip" lang="en">the red glow of clouds at sunset</span></span>.</p></div>
+    <p class="faves">Some favorite words: <span class="word" tabindex="0" lang="zh-Hans">记忆犹新<span class="word-tip" lang="en">a memory still fresh</span></span>, <span class="word" tabindex="0" lang="fr">flâner<span class="word-tip" lang="en">to wander with no destination</span></span>, and <span class="word" tabindex="0" lang="es">arrebol<span class="word-tip" lang="en">the red glow of clouds at sunset</span></span>.</p></div>
   </section>
 
   <section class="sec sec-full" id="places">
     <div class="sec-head">
       <h2 class="label reveal">Places</h2>
-      <div class="map-hint reveal d1"><span id="maphint">hover or click a point</span> <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 5 C20 7 27 14 29 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 25 L29 30 L31 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="map-hint reveal d1"><span id="maphint"></span></div>
     </div>
     <div class="story" id="story">
     <div class="story-stage" id="stage">
@@ -592,30 +561,29 @@
 
           <!-- locations -->
           <!-- ED:dots -->
-          <g class="loc home" data-i="0" tabindex="0" role="button" aria-label="New Smyrna Beach, Florida — hometown">
+          <g class="loc home" data-i="0" tabindex="0" role="button" aria-label="New Smyrna Beach, Florida · hometown">
             <circle class="halo" cx="275" cy="156" r="6"/><circle class="pt" cx="275" cy="156" r="5.5"/><circle class="hit" cx="275" cy="156" r="22"/>
           </g>
-          <g class="loc" data-i="1" tabindex="0" role="button" style="--d:.8s" aria-label="Taipei, Taiwan — NSLI-Y 2024">
+          <g class="loc" data-i="1" tabindex="0" role="button" style="--d:.8s" aria-label="Taipei, Taiwan · NSLI-Y 2024">
             <circle class="halo" cx="838" cy="167" r="6"/><circle class="pt" cx="838" cy="167" r="5.5"/><circle class="hit" cx="838" cy="167" r="8"/>
           </g>
-          <g class="loc" data-i="2" tabindex="0" role="button" style="--d:.12s" aria-label="Cambridge, Massachusetts — Harvard">
+          <g class="loc" data-i="2" tabindex="0" role="button" style="--d:.12s" aria-label="Cambridge, Massachusetts · Harvard">
             <circle class="halo" cx="302" cy="118" r="6"/><circle class="pt" cx="302" cy="118" r="5.5"/><circle class="hit" cx="302" cy="118" r="20"/>
           </g>
-          <g class="loc" data-i="3" tabindex="0" role="button" style="--d:.65s" aria-label="Hangzhou, China — Zhejiang University">
+          <g class="loc" data-i="3" tabindex="0" role="button" style="--d:.65s" aria-label="Hangzhou, China · Zhejiang University">
             <circle class="halo" cx="834" cy="152" r="6"/><circle class="pt" cx="834" cy="152" r="5.5"/><circle class="hit" cx="834" cy="152" r="8"/>
           </g>
-          <g class="loc" data-i="4" tabindex="0" role="button" style="--d:.52s" aria-label="Alxa League, Inner Mongolia — Tengger Desert fieldwork 2025">
+          <g class="loc" data-i="4" tabindex="0" role="button" style="--d:.52s" aria-label="Alxa League, Inner Mongolia · Tengger Desert fieldwork 2025">
             <circle class="halo" cx="794" cy="128" r="6"/><circle class="pt" cx="794" cy="128" r="5.5"/><circle class="hit" cx="794" cy="128" r="20"/>
           </g>
-          <g class="loc" data-i="5" tabindex="0" role="button" style="--d:.4s" aria-label="Geneva, Switzerland — Stop TB Partnership">
+          <g class="loc" data-i="5" tabindex="0" role="button" style="--d:.4s" aria-label="Geneva, Switzerland · Stop TB Partnership">
             <circle class="halo" cx="517" cy="108" r="6"/><circle class="pt" cx="517" cy="108" r="5.5"/><circle class="hit" cx="517" cy="108" r="22"/>
           </g>
           <!-- /ED:dots -->
 
         </svg>
-        <div class="tip" id="tip" role="status"></div>
-        <div class="coords" id="coords" aria-hidden="true"></div>
-        <div class="map-cta" id="mapcta"><span class="cta-dot" aria-hidden="true"></span><span class="cta-text">Click a place to learn more</span></div>
+        <div class="tip" id="tip" aria-hidden="true"></div>
+        <div class="map-cta" id="mapcta"><span class="cta-dot" aria-hidden="true"></span><span class="cta-text">Click a place</span></div>
       </div>
       <div class="place-chips" id="placechips"></div>
     </div>
@@ -631,18 +599,18 @@
       <div class="aff-item">
         <div class="aff-top"><div class="org">Harvard Medical School</div><div class="yr">2025–26</div></div>
         <div class="dept"><a href="https://moazed.hms.harvard.edu/" target="_blank" rel="noopener">Moazed Lab</a>, Cell Biology</div>
-        <div class="what">Trained in yeast genetics; analyzed replisome proteins and generated a knockout strain</div>
+        <div class="what">Fission-yeast genetics: replisome proteins and a knockout strain</div>
       </div>
       <div class="aff-item">
         <div class="aff-top"><div class="org">United Nations Office for Project Services</div><div class="yr">2026</div></div>
         <div class="dept"><a href="https://www.stoptb.org/" target="_blank" rel="noopener">Stop TB Partnership</a>, Geneva</div>
-        <div class="what">Led data analysis for a survey of 1,424 respondents in 86 countries on readiness for new TB vaccines</div>
+        <div class="what">Led analysis of a 1,424-respondent, 86-country survey on TB-vaccine readiness</div>
         <div class="fund">Supported by the Harvard Global Health Institute and the Institute of Politics</div>
       </div>
       <div class="aff-item">
         <div class="aff-top"><div class="org">Zhejiang University</div><div class="yr">2025</div></div>
         <div class="dept"><a href="http://lsi.zju.edu.cn/jianglab_exposome/list.htm" target="_blank" rel="noopener">Jiang Lab</a>, Life Sciences Institute</div>
-        <div class="what">Studied how pioneer microbes start turning Tengger Desert sand into soil</div>
+        <div class="what">Fieldwork on the first microbes to colonize Tengger Desert sand</div>
         <div class="fund">Supported by the Harvard China Fund</div>
       </div>
       <div class="aff-item next">
@@ -657,7 +625,7 @@
         <span class="psub">Jiang Lab · manuscript in preparation</span></li>
       <li><a href="https://sabin.org/wp-content/uploads/2026/10/From-Readiness-to-Action_Report.pdf" target="_blank" rel="noopener">From Readiness to Action: Bringing TB and Immunization Communities Together for New TB Vaccine Introduction</a>
         <span class="psub">Stop TB Partnership &amp; Sabin Vaccine Institute · 2026 · led the data analysis</span></li>
-      <li class="nolink"><span class="t">siRNA-mediated knockdown of FoxA in <em>S. mediterranea</em> to Probe Pharyngeal Regeneration and Viability</span>
+      <li class="nolink"><span class="t">siRNA-mediated Knockdown of FoxA in <em>S. mediterranea</em> to Probe Pharyngeal Regeneration and Viability</span>
         <span class="psub">Molecular Biology coursework · 2026</span></li>
       <li class="nolink"><span class="t">Investigating PRC2-mediated H3K27me3 Deposition and Spreading in Somatic Identity Gene Silencing during MEF-to-iPSC Reprogramming</span>
         <span class="psub">Molecular Biology coursework · 2026</span></li>
@@ -668,11 +636,6 @@
   <section class="sec reveal" id="photography">
     <h2 class="label">Photography</h2>
     <div class="sec-body">
-      <!-- Placeholder slots for your photography. To fill one, replace
-             <div class="slot">Photo</div>
-           with
-             <img src="photos/your-file.jpg" alt="What the photo shows" loading="lazy" decoding="async"><figcaption>Place</figcaption>
-           Add or remove <figure> lines to change how many there are. -->
       <div class="gallery">
         <figure><img src="photos/alxa-steppe.jpg" srcset="photos/alxa-steppe-800.jpg 800w, photos/alxa-steppe.jpg 1400w" sizes="(max-width:720px) 46vw, 290px" alt="Shrubs reclaiming the dunes" loading="lazy" decoding="async"><figcaption>Tengger Desert, Inner Mongolia</figcaption></figure>
         <figure><img src="photos/hangzhou-westlake.jpg" srcset="photos/hangzhou-westlake-800.jpg 800w, photos/hangzhou-westlake.jpg 1400w" sizes="(max-width:720px) 46vw, 290px" alt="Evening at a West Lake pavilion" loading="lazy" decoding="async"><figcaption>West Lake, Hangzhou</figcaption></figure>
@@ -681,26 +644,23 @@
         <figure><img src="photos/taipei-view.jpg" srcset="photos/taipei-view-800.jpg 800w, photos/taipei-view.jpg 900w" sizes="(max-width:720px) 46vw, 290px" alt="Above the Taipei skyline" loading="lazy" decoding="async"><figcaption>Taipei, Taiwan</figcaption></figure>
         <figure><img src="photos/nsb-boardwalk.jpg" srcset="photos/nsb-boardwalk-800.jpg 800w, photos/nsb-boardwalk.jpg 1280w" sizes="(max-width:720px) 46vw, 290px" alt="Boardwalk at sunset" loading="lazy" decoding="async"><figcaption>Smyrna Dunes Park, Florida</figcaption></figure>
       </div>
-      <p class="gallery-note">A photo never quite does justice to the feeling of a moment, but I love trying to catch it anyway, for fun and to reminisce.</p>
       <p class="gallery-note">My photo “Reflection of Life at Niushoushan” won Best of Category in Architecture at the 2025 Fairbank Center Photography Contest, and my photos have run in <a href="https://news.harvard.edu/gazette/story/2026/02/funding-innovative-approaches-to-belonging/" target="_blank" rel="noopener">The Harvard Gazette</a>.</p>
     </div>
   </section>
 
   <section class="sec reveal" id="kitchen">
-    <h2 class="label">Kitchen experiments</h2>
+    <h2 class="label">Kitchen</h2>
     <div class="sec-body">
       <p class="dishes-note">Things I've cooked recently.</p>
-      <!-- Add dishes in editor.html (card 07 · Kitchen experiments): a name, one line about it, and an
-           optional photo file from the photos folder. A dish without a photo shows the dashed card. -->
       <div class="dishes"><!-- ED:kitchen -->
-        <figure><img src="photos/dish-buche.jpg" alt="Bûche de Noël" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Bûche de Noël</b><span>A chocolate yule log for Christmas, with sugared cranberries</span></figcaption></figure>
-        <figure><img src="photos/dish-fresh-pasta.jpg" alt="Fresh pasta" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Fresh pasta</b><span>Hand-rolled tagliatelle with tomato-basil sauce</span></figcaption></figure>
-        <figure><img src="photos/dish-basil-tofu.jpg" alt="Thai basil tofu" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Thai basil tofu</b><span>Stir-fried with mushrooms and cherry tomatoes over rice</span></figcaption></figure>
-        <figure><img src="photos/dish-brulee-flight.jpg" alt="Crème brûlée flight" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Crème brûlée flight</b><span>Four ways, plus strawberries in the leftover custard</span></figcaption></figure>
-        <figure><img src="photos/dish-mushroom-toast.jpg" alt="Mushrooms on toast" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Mushrooms on toast</b><span>Garlicky mushrooms and peppers with grilled bread</span></figcaption></figure>
-        <figure><img src="photos/dish-roast-veg.jpg" alt="Roasted vegetables" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Roasted vegetables</b><span>Parmesan-crusted zucchini with eggplant and peppers</span></figcaption></figure>
-        <figure><img src="photos/dish-braised-eggplant.jpg" alt="Braised eggplant" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Braised eggplant</b><span>Slow-braised with tomato, garlic, and basil</span></figcaption></figure>
-        <figure><img src="photos/dish-chocolate-cake.jpg" alt="Chocolate ganache cake" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption><b>Chocolate ganache cake</b><span>Cocoa-dusted, with shaved chocolate</span></figcaption></figure>
+        <figure><img src="photos/dish-buche.jpg" alt="Bûche de Noël" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-fresh-pasta.jpg" alt="Fresh pasta" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-basil-tofu.jpg" alt="Thai basil tofu" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-brulee-flight.jpg" alt="Crème brûlée flight" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-mushroom-toast.jpg" alt="Mushrooms on toast" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-roast-veg.jpg" alt="Roasted vegetables" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-braised-eggplant.jpg" alt="Braised eggplant" loading="lazy" decoding="async"></figure>
+        <figure><img src="photos/dish-chocolate-cake.jpg" alt="Chocolate ganache cake" loading="lazy" decoding="async"></figure>
       <!-- /ED:kitchen --></div>
     </div>
   </section>
@@ -719,8 +679,8 @@
       <li><a href="https://sustainable.harvard.edu/person/jacob-friedman/" target="_blank" rel="noopener">Council of Student Sustainability Leaders</a>
         <span class="psub">Harvard Office for Sustainability · profile</span></li>
       <li><a href="https://dso.college.harvard.edu/people/jacob-friedman" target="_blank" rel="noopener">Harvard College Dean of Students Office</a>
-        <span class="psub">People profile</span></li>
-      <li><a href="https://www.youtube.com/watch?v=LwwhrLh5R8k" target="_blank" rel="noopener">Scicomm video - York et al., 2024</a>
+        <span class="psub">Harvard College · profile</span></li>
+      <li><a href="https://www.youtube.com/watch?v=LwwhrLh5R8k" target="_blank" rel="noopener">Scicomm video · York et al., 2024</a>
         <span class="psub">YouTube · science explainer</span></li>
       <li><a href="https://www.youtube.com/watch?v=ZIN_NmCOVWk" target="_blank" rel="noopener">2021 Eagle Scout Project of the Year</a>
         <span class="psub">YouTube · 2021 · award video</span></li>
@@ -913,7 +873,7 @@
 </script>
 <!-- /ED:locs -->
 <script>
-  // The map pop-up contents live in the JSON block above — edit them with editor.html.
+  // The map pop-up contents live in the JSON block above.
   const LOCS = JSON.parse(document.getElementById('locs-data').textContent);
   const wrap = document.getElementById('mapwrap'), tip = document.getElementById('tip');
 
@@ -941,6 +901,19 @@
   let cur = 0, lastOrigin = null;
   const mcollage = document.getElementById('mcollage');
   const src800 = u => u.replace(/\.jpg$/, '-800.jpg');
+  // true pixel widths of each photo's -800 variant and original, so the browser picks honestly
+  const IMGW = {'alxa-dune.jpg':[800,1050],'alxa-hike.jpg':[750,750],'alxa-soil.jpg':[750,750],
+    'alxa-steppe.jpg':[800,1400],'cambridge-kitchen.jpg':[800,1400],'cambridge-lab.jpg':[800,1400],
+    'cambridge-park.jpg':[640,640],'cambridge-theater.jpg':[800,1400],'geneva-alps.jpg':[800,900],
+    'geneva-sunset.jpg':[800,1400],'geneva-talk.jpg':[800,1400],'geneva-who.jpg':[800,1200],
+    'hangzhou-lab.jpg':[800,1400],'hangzhou-tianmen.jpg':[800,1200],'hangzhou-welcome.jpg':[800,1400],
+    'hangzhou-westlake.jpg':[800,1400],'nsb-boardwalk.jpg':[800,1280],'taipei-tracks.jpg':[800,1200],
+    'taipei-view.jpg':[800,900]};
+  function srcsetFor(u){
+    const w = IMGW[u.split('/').pop()];
+    if (!w) return src800(u) + ' 800w, ' + u + ' 1400w';
+    return w[0] < w[1] ? src800(u) + ' ' + w[0] + 'w, ' + u + ' ' + w[1] + 'w' : u + ' ' + w[1] + 'w';
+  }
   let viewOrder = [];
   function renderCollage(L, swapped){
     const ph = L.photos || [];
@@ -955,14 +928,14 @@
       t.className = 'mtile' + (k === 0 ? ' feat' : '');
       const im = document.createElement('img');
       im.src = pt.src; im.alt = pt.alt || ''; im.decoding = 'async'; im.draggable = false;
-      im.srcset = src800(pt.src) + ' 800w, ' + pt.src + ' 1400w';
+      im.srcset = srcsetFor(pt.src);
       im.sizes = k === 0 ? '(max-width:560px) 86vw, 320px' : '(max-width:560px) 30vw, 160px';
       im.onerror = () => { im.onerror = null; im.removeAttribute('srcset'); im.src = pt.src; };
       if (pt.pos) im.style.objectPosition = pt.pos;
       t.appendChild(im);
       if (k !== 0) {
         t.type = 'button';
-        t.setAttribute('aria-label', 'Show large: ' + (pt.alt || 'photo'));
+        t.setAttribute('aria-label', 'View larger: ' + (pt.alt || 'photo'));
         t.addEventListener('click', e => {
           e.stopPropagation();
           viewOrder = [pi].concat(viewOrder.filter(x => x !== pi));
@@ -1120,6 +1093,13 @@
     chipBox.appendChild(b);
   });
 
+  // a dish photo that fails to load takes its tile with it
+  document.querySelectorAll('.dishes img').forEach(im => {
+    const drop = () => { const f = im.closest('figure'); if (f) f.remove(); };
+    if (im.complete && im.naturalWidth === 0) drop();
+    else im.addEventListener('error', drop, {once: true});
+  });
+
   // footer year stays current
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
@@ -1138,22 +1118,6 @@
   }), {threshold:.3});
   mio.observe(wrap);
 
-  // live lat/long readout over the map (mouse only)
-  const coords = document.getElementById('coords');
-  if (coords && matchMedia('(pointer:fine)').matches) {
-    const mapSvg = wrap.querySelector('svg');
-    wrap.addEventListener('mousemove', e => {
-      const r = mapSvg.getBoundingClientRect();
-      const lon = (e.clientX - r.left) / r.width * 360 - 180;
-      const lat = 85 - ((e.clientY - r.top) / r.height * 403) / 2.7778;
-      if (lat < -60 || lat > 85) { coords.classList.remove('show'); return; }
-      coords.textContent = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') +
-        '\u2002' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
-      coords.classList.add('show');
-    });
-    wrap.addEventListener('mouseleave', () => coords.classList.remove('show'));
-  }
-
   // keep the little translation bubbles on screen
   document.querySelectorAll('.word').forEach(w => {
     const tip = w.querySelector('.word-tip');
@@ -1168,17 +1132,6 @@
     w.addEventListener('mouseenter', place);
     w.addEventListener('focus', place);
   });
-
-  // portrait tilt toward the cursor (mouse only, honors reduced motion)
-  const pol = document.querySelector('.portrait');
-  if (pol && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    pol.addEventListener('mousemove', e => {
-      const r = pol.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      pol.style.transform = `perspective(600px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`;
-    });
-    pol.addEventListener('mouseleave', () => { pol.style.transform = ''; });
-  }
 
   // dark mode toggle (light by default; a visitor's choice is remembered)
   const modeBtn = document.getElementById('modebtn');
@@ -1198,8 +1151,7 @@
   // ---- map story: the route draws itself as you scroll, with one photo popping up at each stop ----
   // Stops in order, by place name (the part before the comma in the places data). A place can appear
   // twice for a return trip. Places not listed stay on the map (and their pop-ups work) but aren't on the route.
-  // Each stop shows that place's first photo (a return visit shows its next one), so reorder a place's photos
-  // in editor.html to change which one pops up.
+  // Each stop shows that place's first photo (a return visit shows its next one).
   const ROUTE = ['New Smyrna Beach', 'Taipei', 'Cambridge', 'Hangzhou', 'Alxa League', 'Geneva', 'Cambridge'];
 
   (function mapStory(){
@@ -1207,9 +1159,8 @@
     const route = document.getElementById('route'), mpath = document.getElementById('routemaskpath');
     const pen = document.getElementById('pen'), glow = document.getElementById('penglow');
     const layer = document.getElementById('storyphotos'), hint = document.getElementById('maphint');
-    const HINT_IDLE = matchMedia('(hover: none)').matches ? 'tap a point' : 'hover or click a point';
     const cta = document.getElementById('mapcta');
-    if (cta && matchMedia('(hover: none)').matches) cta.querySelector('.cta-text').textContent = 'Tap a place to learn more';
+    if (cta && matchMedia('(hover: none)').matches) cta.querySelector('.cta-text').textContent = 'Tap a place';
     if (!story || !route || !layer) { if (cta) cta.classList.add('show'); return; }
     const idx = name => LOCS.findIndex(L => L.place.split(',')[0].trim().toLowerCase() === name.trim().toLowerCase());
     let STOPS = ROUTE.map(idx).filter(i => i >= 0);
@@ -1274,7 +1225,7 @@
       fig.className = 'pcard';
       const im = document.createElement('img');
       im.alt = P.alt || ''; im.decoding = 'async';
-      im.srcset = P.src.replace(/\.jpg$/, '-800.jpg') + ' 800w, ' + P.src + ' 1400w';
+      im.srcset = srcsetFor(P.src);
       im.sizes = '(max-width:720px) 60vw, 300px';
       im.onerror = () => { im.onerror = null; im.removeAttribute('srcset'); im.src = P.src; };
       const cap = document.createElement('figcaption'), b = document.createElement('b'), s = document.createElement('span');
@@ -1287,7 +1238,7 @@
         el.className = 'pmini';
         const mim = document.createElement('img');
         mim.alt = ''; mim.decoding = 'async';
-        mim.srcset = pt.src.replace(/\.jpg$/, '-800.jpg') + ' 800w, ' + pt.src + ' 1400w';
+        mim.srcset = srcsetFor(pt.src);
         mim.sizes = '(max-width:720px) 30vw, 180px';
         mim.onerror = () => { mim.onerror = null; mim.removeAttribute('srcset'); mim.src = pt.src; };
         mim.src = pt.src;
@@ -1377,7 +1328,7 @@
       document.querySelectorAll('#placechips .chip').forEach((c, i) => {
         if (on && !done && here >= 0 && i === STOPS[here]) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
-      if (hint) hint.textContent = done ? HINT_IDLE : 'scroll to follow the route';
+      if (hint) hint.textContent = done ? '' : 'scroll to follow the route';
       if (cta) cta.classList.toggle('show', !!done);
     }
     function update(){
@@ -1414,7 +1365,7 @@
       cards.forEach(c => c && c.fig.remove()); cards.length = 0;
       document.querySelectorAll('.loc').forEach(g => g.classList.remove('future', 'now'));
       document.querySelectorAll('#placechips .chip').forEach(c => c.removeAttribute('aria-current'));
-      if (hint) hint.textContent = HINT_IDLE;
+      if (hint) hint.textContent = '';
       if (cta) cta.classList.add('show');
     }
     function layout(){
